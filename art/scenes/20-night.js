@@ -36,20 +36,20 @@ function network(kind, scale) {
   const counts = desk ? [3, 4, 5, 4, 2] : [3, 4, 3, 2];
   const x0 = (desk ? .12 : .14) * W, x1 = (desk ? .88 : .86) * W, cy = H * .5;
   const layers = counts.map((n, li) => {
-    const x = lerp(x0, x1, li / (counts.length - 1)), span = H * .72 * (.42 + .58 * n / Math.max(...counts));
+    const x = lerp(x0, x1, li / (counts.length - 1)), span = H * .66 * (.5 + .5 * n / Math.max(...counts));
     return Array.from({ length: n }, (_, i) => ({ x: x + (R() - .5) * 40 * S, y: cy + (n === 1 ? 0 : (i / (n - 1) - .5) * span) + (R() - .5) * 30 * S, hot: false }));
   });
-  let pick = 1; const path = [];
-  layers.forEach((layer, li) => { if (li) { const prev = path[li - 1]; pick = layer.map((n, i) => [Math.abs(n.y - prev.y) + Math.abs(n.y - cy) * .6 + R() * 120 * S, i]).sort((a, b) => a[0] - b[0])[0][1]; } layer[pick].hot = true; path.push(layer[pick]); });
+  let pick = (R() * counts[0]) | 0; const path = [];
+  layers.forEach((layer, li) => { if (li) { const prev = path[li - 1]; pick = layer.map((n, i) => [Math.abs(n.y - prev.y) + R() * 200 * S, i]).sort((a, b) => a[0] - b[0])[0][1]; } layer[pick].hot = true; path.push(layer[pick]); });
   const thread = (a, b, w, colour, alpha) => {
-    const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy), g = 4 * S;
-    pt.mark((a.x + b.x) / 2, (a.y + b.y) / 2, Math.atan2(dy, dx), len - 2 * g, w, colour, { wob: .05, bend: (R() - .5) * .22, dry: .2, rag: .12, taper: .3, trim: 0, fine: 1.2, alpha });
+    const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy), g = 12 * S;
+    pt.mark((a.x + b.x) / 2, (a.y + b.y) / 2, Math.atan2(dy, dx), len - 2 * g, w, colour, { wob: .08, bend: (R() - .5) * .3, dry: .35, rag: .6, taper: .45, trim: .1, fine: 1.4, alpha });
   };
   const onPath = (a, b) => a.hot && b.hot && path.indexOf(b) === path.indexOf(a) + 1;
   // each node reaches its two nearest neighbours in the next layer
   for (let li = 0; li + 1 < layers.length; li++) for (const a of layers[li]) {
-    const near = layers[li + 1].map(b => [Math.abs(a.y - b.y) + R() * 60 * S, b]).sort((p, q) => p[0] - q[0]).slice(0, 2);
-    for (const [, b] of near) if (!onPath(a, b)) thread(a, b, (2.2 + R() * 1.4) * S, mix('#5C9C9A', '#A3D6CB', R()), .38 + R() * .2);
+    const near = layers[li + 1].map(b => [Math.abs(a.y - b.y), b]).sort((p, q) => p[0] - q[0]).slice(0, 2);
+    for (const [, b] of near) if (!onPath(a, b)) thread(a, b, (2 + R() * 1.4) * S, mix('#4E8F92', '#8FC7BE', R()), .32 + R() * .18);
   }
   // the traced path
   for (let i = 0; i + 1 < path.length; i++) {

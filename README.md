@@ -29,7 +29,7 @@ What is on the page:
 
 - Hero: a lighthouse on a headland, pinned for one screen of scrolling. It is painted twice with the same brush strokes, once at dusk and once after dark, and the page fades from one to the other as it scrolls. The lamp's two beams turn slowly the whole time. The side the words sit on is shaded so they stay readable at dusk, the painting's lightest moment. Clicking the painted lighthouse turns the lamp once, quickly; clicking the logo still sweeps its beams.
 - What we do: three small studies (the keeper's cottage with its lights on, a book beside a lantern, two boats keeping company).
-- What we talk about: a panel of night sky with a small, sparse painted neural network, one path through it traced in warm light.
+- What we talk about: a panel of night sky with a small, sparse painted neural network whose threads are left broken, dry-brushed and stopping short of the nodes, one path through it traced in warm light.
 - Join: the headline beside the three link rows, then the same coast at sunrise (the town under the lighthouse) as the page's last picture, so the links come before it.
 - Buttons sit on single brush strokes and the dividers are dry-brush lines.
 
