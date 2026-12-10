@@ -6,290 +6,229 @@
 <title>SAFEAI — University of Arizona</title>
 <meta name="description" content="SAFEAI is a student club at the University of Arizona for those who want to understand AI safety and help work on it.">
 <link rel="icon" type="image/svg+xml" href="lighthouse.svg">
+<link rel="preload" as="image" href="art/hero-desk-dusk.webp" media="(min-aspect-ratio: 3/4)" fetchpriority="high">
+<link rel="preload" as="image" href="art/hero-phone-dusk.webp" media="(max-aspect-ratio: 3/4)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
-@property --gridc{syntax:'<color>';inherits:true;initial-value:rgba(243,242,234,.085)}
+/* Every picture on this page is painted by code in /art (see README.md): no photographs, no
+   image generators. --paper is the ground all of them are painted on, so it must match
+   Paint.PAPER in art/engine.js. */
 :root{
-  /* club palette */
-  --navy:#17233F; --deep:#0D1526; --cream:#F3F2EA; --muted:#B9C3D3;
-  --teal:#5FC4AF; --beam:#68CCBC; --ai:#45BCB7; --ink-soft:#3A4460;
-  --gut:clamp(16px,3vw,40px);
-  --cols:6;
-  --font:'Schibsted Grotesk',Arial,sans-serif;
-  color-scheme:dark;
+  --paper:#ECEDE1; --ink:#17233F; --ink-soft:#36415F; --cream:#F6F4EA; --mist:#DDE3DF;
+  --teal:#5FC4AF; --beam:#68CCBC; --ai:#45BCB7; --teal-deep:#1C6457;
+  --gut:clamp(20px,4.4vw,68px);
+  --display:'Young Serif',Georgia,'Times New Roman',serif;
+  --body:'Schibsted Grotesk',Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html{overflow-x:clip;scroll-padding-top:88px}
-body{margin:0;background-color:var(--navy);color:var(--muted);font:400 1.125rem/1.6 var(--font);overflow-x:clip}
-/* the column grid, visible on every surface: every tick on the page lands on one of these lines */
-.gridlines{background-image:linear-gradient(90deg,var(--gridc) 1px,transparent 1px);
-  background-size:calc((100% - 2*var(--gut))/var(--cols)) 100%;background-position:var(--gut) 0;background-repeat:repeat-x;transition:--gridc .25s ease}
+html{overflow-x:clip;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink-soft);font:400 1.125rem/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1.5px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
-.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:30;background:var(--cream);color:var(--navy);padding:8px 12px}
-.grid{display:grid;grid-template-columns:repeat(6,1fr);padding-inline:var(--gut)}
-h1,h2,h3{color:var(--cream);font-family:var(--font);word-spacing:.05em}
-.tick{position:relative}
-.tick::before{content:"";position:absolute;left:0;top:-16px;width:18px;height:18px;border-left:1px solid currentColor;border-top:1px solid currentColor}
+a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:4px;border-radius:2px}
+h1,h2,h3{font-family:var(--display);font-weight:400;color:var(--ink);margin:0}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:30;background:var(--cream);color:var(--ink);padding:8px 12px}
 
-/* ---------- header: fixed, so the form is always one tap away ---------- */
-.top{position:fixed;inset:0 0 auto;height:64px;z-index:20;align-items:center;transition:background-color .25s,border-color .25s;border-bottom:1px solid transparent}
-.top.solid{background-color:var(--navy);border-bottom-color:rgba(243,242,234,.1)}
-.brand{grid-column:1/3;display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--cream);min-height:44px}
-.brand svg{width:64px;height:auto;flex-shrink:0}
-.brand svg .beacon,.join .mark .beacon{transform-box:fill-box;transform-origin:center}
-.join .mark{cursor:pointer}
+/* ---------- header ---------- */
+.top{position:fixed;inset:0 0 auto;height:68px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding-inline:var(--gut);color:var(--cream);transition:background-color .25s,color .25s,box-shadow .25s}
+.top.solid{background:var(--paper);color:var(--ink);box-shadow:0 1px 0 rgba(23,35,63,.14)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;min-height:44px}
+.brand svg{width:62px;height:auto;flex-shrink:0}
+.mark .beacon{fill:var(--beam);transform-box:fill-box;transform-origin:center}
+.top.solid .mark .beacon,footer .mark .beacon{fill:#3FA896}
+.mark .tower{fill:currentColor}
 @media (prefers-reduced-motion:no-preference){
-  .brand svg.surveying .beacon,.join .mark.surveying .beacon{animation:lighthouse-survey 1.35s ease-in-out}
-  @keyframes lighthouse-survey{
-    0%,100%{transform:scaleX(1)}
-    25%{transform:scaleX(.08)}
-    50%{transform:scaleX(-1)}
-    75%{transform:scaleX(-.08)}
-  }
+  .mark.surveying .beacon{animation:lighthouse-survey 1.35s ease-in-out}
+  @keyframes lighthouse-survey{0%,100%{transform:scaleX(1)}25%{transform:scaleX(.08)}50%{transform:scaleX(-1)}75%{transform:scaleX(-.08)}}
 }
 .wordmark{font:700 1.3rem/1 Arial,Helvetica,sans-serif;letter-spacing:.04em;white-space:nowrap}
 .wordmark b{color:var(--ai)}
-.top nav{grid-column:3/7;display:flex;justify-content:flex-end;align-items:center;gap:clamp(16px,2.6vw,36px);font-weight:600;color:var(--cream)}
-.top nav a{text-decoration:none}.top nav a:not(.pill):hover{text-decoration:underline}
-.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--teal);color:var(--navy);font-weight:700;text-decoration:none;white-space:nowrap}
-.pill:hover{background:var(--beam)}
+.top.solid .wordmark b,footer .wordmark b{color:#25907F}
+.top nav{display:flex;align-items:center;gap:clamp(16px,2.6vw,36px);font-weight:600}
+.top nav a{text-decoration:none}
+.top nav a:not(.pill):hover{text-decoration:underline}
+.pill,.btn,.link-row em{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;font-weight:700;
+  background:center/100% 100% no-repeat;transition:transform .15s}
+.pill{min-height:48px;padding:0 26px;margin-right:-10px;color:var(--ink);background-image:url(art/stroke-teal.webp)}
+.pill:hover,.btn:hover,.link-row:hover em{transform:translateY(-2px) rotate(-.6deg)}
 
-/* ---------- the alignment stage ---------- */
-.run{height:230vh;position:relative}
-.stage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:24px;
-  padding-block:clamp(132px,17vh,170px) 8vh}
-.letters{position:relative;--chrome:1}
-.cell{position:relative;padding-top:12px}
-.cell::before,.cell::after,.crop::before,.crop::after{content:"";position:absolute;width:14px;height:14px;border:0 solid var(--teal);opacity:var(--chrome);
-  transition:width .18s ease-out,height .18s ease-out,border-color .18s ease-out}
-.cell::before{left:0;top:0;border-left-width:1px;border-top-width:1px}
-.cell::after{right:-1px;top:0;border-right-width:1px;border-top-width:1px}
-.crop{position:absolute;inset:0;pointer-events:none}
-.crop::before{left:0;bottom:0;border-left-width:1px;border-bottom-width:1px}
-.crop::after{right:-1px;bottom:0;border-right-width:1px;border-bottom-width:1px}
-.cell.locked::before,.cell.locked::after,.cell.locked .crop::before,.cell.locked .crop::after{width:22px;height:22px;border-color:var(--cream)}
-.glyph{position:relative;display:block;font:900 min(20vw,36svh)/.8 var(--font);letter-spacing:-.04em;height:.84em;margin-left:var(--sb,-.06em);color:var(--cream)}
-.sb-s{--sb:-.035em}.sb-a{--sb:0em}.sb-i{--sb:-.035em}
-.glyph.ai{color:var(--ai)}
-.glyph .real{position:relative;display:inline-block}
+/* ---------- hero: one painting, pinned while dusk turns to night ---------- */
+.hero{position:relative;height:210vh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#16224A;isolation:isolate}
+.scene{--ar:1.6;--lamp:.2533;--lx:.805;--bw:.5727;--lmin:118px;
+  --w:max(100vw,calc(100svh * var(--ar)));--ih:calc(var(--w) / var(--ar));
+  position:absolute;right:0;width:var(--w);height:var(--ih);
+  bottom:min(0px,calc(100svh - var(--ih) + var(--ih) * var(--lamp) - var(--lmin)))}
+.scene img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene .night,.scene .net{opacity:0;will-change:opacity}
+.beams,.bloom{position:absolute;left:calc(var(--lx) * 100%);top:calc(var(--lamp) * 100%);pointer-events:none;mix-blend-mode:screen}
+.beams{width:calc(var(--bw) * 100%);aspect-ratio:1260/192;transform:translate(-50%,-50%);opacity:.5}
+.beams i{position:absolute;inset:0;background:url(art/beam.webp) center/100% 100% no-repeat}
+.bloom{width:calc(var(--bw) * 34%);aspect-ratio:1;transform:translate(-50%,-50%) scale(.8);opacity:.3;
+  background:radial-gradient(closest-side,rgba(226,255,244,.9),rgba(120,222,202,.3) 36%,rgba(120,222,202,0) 70%)}
+.lamp-btn{position:absolute;left:calc(var(--lx) * 100% - 3.6%);top:calc(var(--lamp) * 100% - 4%);width:7.2%;height:40%;padding:0;border:0;background:none;cursor:pointer;border-radius:8px}
 @media (prefers-reduced-motion:no-preference){
-  .cell.locked .real{animation:seat .26s ease-out}
-  @keyframes seat{0%{transform:scale(.975)}60%{transform:scale(1.006)}100%{transform:none}}
+  /* the lamp turns: seen from the shore, the two beams swing round and pass through the eye */
+  .beams i{animation:sweep 18s ease-in-out infinite}
+  .bloom{animation:bloom 18s ease-in-out infinite}
+  .beams.quick i{animation:sweep 1.9s ease-in-out 1}
+  .beams.quick + .bloom{animation:bloom 1.9s ease-in-out 1}
+  @keyframes sweep{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+  @keyframes bloom{0%,50%,100%{opacity:.3;transform:translate(-50%,-50%) scale(.8)}25%,75%{opacity:1;transform:translate(-50%,-50%) scale(1.3)}}
 }
-.word{display:block;margin-top:18px;font-weight:700;font-size:clamp(1rem,1.9vw,1.6rem);line-height:1.15;letter-spacing:-.01em;color:var(--cream);opacity:var(--chrome);
-  clip-path:inset(0 0 100% 0);transform:translateY(.6em);transition:clip-path .38s ease,transform .38s ease}
-.word.shown{clip-path:inset(-.2em 0 -.3em 0);transform:none}
-
-.stage-foot{row-gap:18px}
-.stage-foot h1{grid-column:1/7;margin:0;font:800 clamp(2.4rem,min(6.6vw,12svh),7rem)/.9 var(--font);letter-spacing:-.03em;transform-origin:left bottom}
-.stage-foot h1 .ln{display:block;width:fit-content;white-space:nowrap}
-.mb{display:none}
-.intro{grid-column:1/5;margin:0;max-width:38rem;font-size:clamp(1.05rem,1.3vw,1.25rem);color:var(--muted)}
-.hero-next{grid-column:1/7;justify-self:start;display:inline-block;font-weight:600;font-size:clamp(1.15rem,1.8vw,1.7rem);line-height:1.35;color:var(--cream);text-decoration:none}
-.hero-next b{font-weight:800;color:var(--teal)}
+.stage::before{content:"";position:absolute;inset:0 0 auto;height:150px;z-index:1;pointer-events:none;background:linear-gradient(rgba(10,16,44,.5),rgba(10,16,44,0))}
+.hero-text{position:absolute;z-index:2;left:var(--gut);top:clamp(92px,15svh,150px);width:min(48vw,52rem);color:var(--cream);
+  text-shadow:0 1px 2px rgba(8,13,38,.35),0 2px 22px rgba(8,13,38,.5)}
+.hero-text::before{content:"";position:absolute;inset:-14% -22% -26% -30%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(12,20,54,.5),rgba(12,20,54,.3) 55%,rgba(12,20,54,0))}
+.hero-text h1{color:var(--cream);font-size:clamp(2.9rem,5.6vw,5.9rem);line-height:1;letter-spacing:-.012em}
+.intro{margin:clamp(18px,2.6svh,30px) 0 0;max-width:33rem;font-size:clamp(1.06rem,1.35vw,1.32rem);line-height:1.5;color:#EEF0E8;text-wrap:pretty}
+.hero-next{display:inline-block;margin-top:clamp(18px,3svh,34px);font-weight:600;font-size:clamp(1.15rem,1.7vw,1.6rem);line-height:1.35;color:var(--cream);text-decoration:none}
+.hero-next b{font-weight:800;color:#C9F6E6;padding-bottom:.16em;background:url(art/rule-cream.webp) left bottom/100% .3em no-repeat}
 .hero-next .nw{white-space:nowrap}
-.hero-next:hover .nw,.hero-next:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.hero-next:hover b{color:#fff}
 
-/* ---------- what we do: the practical part, on paper ---------- */
-.paper{background-color:var(--cream);color:var(--ink-soft);--gridc:rgba(23,35,63,.08)}
-.paper h2,.paper h3{color:var(--navy)}
-.paper a:focus-visible,.paper button:focus-visible{outline-color:var(--navy)}
-.do{padding-block:clamp(72px,8vw,112px)}
-.do h2{grid-column:1/7;margin:0 0 clamp(32px,4vw,52px);font:800 clamp(2.2rem,4.4vw,4.6rem)/.95 var(--font);letter-spacing:-.03em;text-wrap:balance}
-.acts{grid-column:1/7;display:grid;grid-template-columns:subgrid;border-top:1px solid var(--cell-line);border-left:1px solid var(--cell-line);--cell-line:rgba(23,35,63,.3)}
-.act{grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:clamp(26px,2.8vw,40px);
-  border-right:1px solid var(--cell-line);border-bottom:1px solid var(--cell-line);background:rgba(255,255,255,.4)}
-.act{position:relative}
-.act::before{content:"";position:absolute;left:-1px;top:-1px;width:18px;height:18px;border-left:2px solid var(--navy);border-top:2px solid var(--navy)}
-.act h3{margin:0;font:800 clamp(1.5rem,2.2vw,2.25rem)/1.05 var(--font);letter-spacing:-.02em}
-.act .key{margin:0;font-weight:700;font-size:clamp(1.15rem,1.45vw,1.4rem);line-height:1.3;color:var(--navy)}
-.act p{margin:0;max-width:36ch;text-wrap:pretty;font-size:clamp(1.08rem,1.3vw,1.22rem);line-height:1.5}
-.act-foot{margin-top:auto;padding-top:18px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.next-line{margin:0;font-weight:600;font-size:clamp(1rem,1.2vw,1.12rem);color:var(--navy)}
+/* ---------- what we do: on the bare ground ---------- */
+.do{padding:clamp(52px,6.4vw,104px) var(--gut) clamp(60px,7vw,112px)}
+.do h2,.topics h2{font-size:clamp(2.2rem,4.3vw,4.2rem);line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+.do h2{margin-bottom:clamp(30px,3.6vw,56px)}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,3.6vw,60px)}
+.act{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.act .spot{display:block;width:calc(100% + 16px);max-width:none;height:auto;margin:0 -8px 8px}
+.act h3{font-size:clamp(1.55rem,2.1vw,2.1rem);line-height:1.1}
+.act .key{margin:0;font-weight:700;font-size:clamp(1.15rem,1.45vw,1.4rem);line-height:1.3;color:var(--ink)}
+.act p{margin:0;max-width:36ch;text-wrap:pretty;font-size:clamp(1.06rem,1.25vw,1.2rem);line-height:1.5}
+.act-foot{margin-top:auto;padding-top:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.next-line{margin:0;font-weight:700;font-size:clamp(1.02rem,1.2vw,1.14rem);color:var(--teal-deep)}
 .next-line span{display:block;font-weight:400;color:var(--ink-soft)}
-button.btn{font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;background:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;font-weight:700;font-size:1.05rem;text-decoration:none;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn-navy{background:var(--navy);color:var(--cream)}
-.btn-line{border:2px solid var(--navy);color:var(--navy)}
+button.btn{font:inherit;font-weight:700;border:0;cursor:pointer}
+.btn{min-height:60px;padding:0 34px;margin-left:-12px;font-size:1.05rem;color:var(--cream);background-image:url(art/stroke-navy.webp)}
 
-/* ---------- topics ---------- */
-.topics{padding-block:clamp(72px,8vw,112px)}
-.topics h2{grid-column:1/7;margin:0 0 clamp(28px,3vw,40px);font:800 clamp(2.2rem,4.4vw,4.6rem)/.95 var(--font);letter-spacing:-.03em}
-.topics h2.tick{color:var(--cream)}
-.tcells{grid-column:1/7;display:grid;grid-template-columns:subgrid;border-top:1px solid var(--tline);border-left:1px solid var(--tline);--tline:rgba(243,242,234,.24)}
-.tcell{grid-column:span 3;position:relative;display:flex;flex-direction:column;gap:12px;padding:clamp(26px,2.8vw,40px);border-right:1px solid var(--tline);border-bottom:1px solid var(--tline)}
-.tcell::before{content:"";position:absolute;left:-1px;top:-1px;width:18px;height:18px;border-left:2px solid var(--teal);border-top:2px solid var(--teal)}
-.tcell h3{margin:0;font:800 clamp(1.5rem,2.2vw,2.25rem)/1.05 var(--font);letter-spacing:-.02em}
-.tcell p{margin:0;max-width:40ch;text-wrap:balance;font-size:clamp(1.08rem,1.3vw,1.22rem);line-height:1.5;color:rgba(243,242,234,.8)}
+/* ---------- topics: a panel of night sky with a network hung in it ---------- */
+.topics{position:relative;padding:clamp(84px,9.4vw,150px) var(--gut) clamp(92px,10.2vw,164px);color:var(--cream);
+  background:url(art/night-desk.webp) center/100% 100% no-repeat}
+.topics .wrap{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(16px,2vw,32px);align-items:center}
+.topics h2{grid-column:1/5;color:var(--cream)}
+.topics .netpic{grid-column:5/13;margin-block:-2% -1%}
+.topics .netimg{width:100%;height:auto;display:block}
+.tcells{grid-column:1/13;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(22px,2.8vw,44px);margin-top:clamp(10px,1.6vw,26px)}
+.tcell{display:flex;flex-direction:column;gap:10px;padding-top:24px;background:url(art/rule-cream.webp) left top/100% 11px no-repeat}
+.tcell h3{color:#fff;font-size:clamp(1.4rem,1.8vw,1.85rem);line-height:1.12;text-wrap:balance}
+.tcell p{margin:0;font-size:clamp(1.06rem,1.25vw,1.2rem);line-height:1.5;color:rgba(240,243,236,.86);text-wrap:pretty}
 
-/* ---------- join ---------- */
-.join{background-color:var(--teal);color:var(--navy);padding-block:clamp(72px,8vw,120px) clamp(64px,7vw,104px);overflow:hidden;--gridc:rgba(23,35,63,.14)}
-.join h2{grid-column:1/5;grid-row:1;margin:0;color:var(--navy);font:800 clamp(2.6rem,6vw,6.4rem)/.95 var(--font);letter-spacing:-.03em}
-.join h2 span{display:block}
-.join .mark{grid-column:5/7;grid-row:1;align-self:end;width:100%;height:auto;margin-bottom:-.4%}
-.links{grid-column:1/7;grid-row:2;display:grid;grid-template-columns:subgrid;margin-top:clamp(40px,5vw,64px)}
-.link-row{grid-column:1/7;display:grid;grid-template-columns:subgrid;align-items:center;row-gap:6px;position:relative;padding:26px 0 28px;border-top:1px solid rgba(23,35,63,.4);color:var(--navy);text-decoration:none}
-.link-row:last-child{border-bottom:1px solid rgba(23,35,63,.4)}
-.link-row::before{content:"";position:absolute;left:0;top:-1px;width:18px;height:18px;border-left:1px solid var(--navy);border-top:1px solid var(--navy);transition:width .18s ease-out,height .18s ease-out}
-.link-row strong{grid-column:1/6;grid-row:1;padding-right:20px;font:800 clamp(1.4rem,2.3vw,2.3rem)/1.1 var(--font);letter-spacing:-.02em}
-.link-row span{grid-column:1/6;grid-row:2;font-size:clamp(1.08rem,1.35vw,1.28rem);line-height:1.45}
-.link-row em{grid-column:6/7;grid-row:1/3;justify-self:end;font-style:normal;font-weight:800;font-size:clamp(1.15rem,1.5vw,1.45rem);white-space:nowrap;border-bottom:2px solid currentColor;padding-bottom:2px}
-.link-row:hover em{border-bottom-width:4px}
-.link-row:hover::before{width:30px;height:30px}
-.join a:focus-visible{outline-color:var(--navy)}
+/* ---------- join: the next morning ---------- */
+.join{padding-top:clamp(40px,5vw,84px)}
+.dawn{position:relative;margin:0}
+.dawn img{display:block;width:100%;height:auto}
+.dawn h2{position:absolute;left:var(--gut);top:14%;width:min(60%,13.5em);font-size:clamp(2rem,4.5vw,4.7rem);line-height:1.03;letter-spacing:-.012em}
+.dawn h2 span{display:block}
+.links{padding:0 var(--gut) clamp(36px,4vw,64px);margin-top:clamp(6px,1.2vw,20px);display:grid}
+.link-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 28px;padding:30px 0 26px;color:var(--ink);text-decoration:none;
+  background:url(art/rule-navy.webp) left top/100% 13px no-repeat}
+.link-row:first-child{background:none;padding-top:10px}
+.link-row strong{font:400 clamp(1.5rem,2.4vw,2.35rem)/1.1 var(--display)}
+.link-row span{grid-column:1;font-size:clamp(1.06rem,1.3vw,1.24rem);line-height:1.45;color:var(--ink-soft)}
+.link-row em{grid-column:2;grid-row:1/3;font-style:normal;font-size:clamp(1.05rem,1.3vw,1.25rem);min-height:60px;min-width:8.4em;padding:0 30px;color:var(--cream);background-image:url(art/stroke-navy.webp)}
 
-footer{background:var(--deep);color:var(--muted);padding-block:clamp(48px,6vw,80px) 40px;align-items:start;row-gap:36px;font-size:1rem}
-footer .brand{grid-column:1/3}
-footer .brand svg{width:84px}
-footer .brand .wordmark{font-size:1.6rem}
-footer .foot-links{grid-column:3/7;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 40px}
-footer .foot-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--cream);font-weight:700;font-size:clamp(1.1rem,1.4vw,1.3rem);text-decoration:none;border-bottom:2px solid transparent}
-footer .foot-links a:hover{border-bottom-color:var(--teal)}
-footer .where{grid-column:1/7;margin:0;padding-top:20px;border-top:1px solid rgba(243,242,234,.12);color:rgba(185,195,211,.8)}
+footer{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:20px 40px;padding:30px var(--gut) 40px;color:var(--ink);
+  background:url(art/rule-navy.webp) center top/calc(100% - 2 * var(--gut)) 13px no-repeat}
+footer .brand svg{width:78px}
+footer .brand .wordmark{font-size:1.5rem}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 36px}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:1.1rem;text-decoration:none}
+.foot-links a:hover{text-decoration:underline}
+.where{grid-column:1/3;margin:0;font-size:1rem;color:var(--ink-soft)}
 
+@media (min-width:761px){.hero-text h1{white-space:nowrap}}
+
+/* ---------- narrower screens ---------- */
+@media (max-width:980px){
+  .acts{grid-template-columns:1fr;gap:44px}
+  .act .spot{width:min(100% + 16px,520px)}
+  .act p{max-width:52ch}
+  .topics .wrap{display:block}
+  .topics .netpic{display:block;margin:8px 0 4px}
+  .tcells{grid-template-columns:repeat(2,1fr)}
+}
 @media (max-width:760px){
-  :root{--cols:4}
-  .run{height:210vh}
-  .stage{padding-block:118px 7vh}
   .top{height:60px}
   .brand svg{width:46px}
   .wordmark{font-size:1.15rem}
   .top nav a:not(.pill){display:none}
-  .pill{padding:0 14px}
-  .letters{grid-template-columns:repeat(4,1fr);row-gap:0}
-  .glyph{font-size:25vw}
-  .cell:nth-of-type(n+5){order:2}
-  .cell:nth-of-type(5){grid-column:3}
-  .cell:nth-of-type(6){grid-column:4}
-  .w1,.w2,.w3,.w4{order:1}
-  .word{margin:10px 0 20px;font-size:.85rem}
-  .cell::before,.cell::after,.crop::before,.crop::after{width:9px;height:9px}
-  .cell.locked::before,.cell.locked::after,.cell.locked .crop::before,.cell.locked .crop::after{width:13px;height:13px}
-  .stage-foot h1{font-size:10vw}
-  .mb{display:inline}
-  .intro{grid-column:1/7;font-size:1.02rem}
-  .act{grid-column:1/7}
-  .act .btn{width:100%}
+  .pill{min-height:44px;padding:0 20px}
+  .hero-text{top:74px;right:var(--gut);width:auto}
+  .hero-text h1{font-size:clamp(2.2rem,10.2vw,3.3rem)}
+  .intro{font-size:1.02rem;margin-top:14px}
+  .hero-next{font-size:1.12rem;margin-top:14px}
+  .act .btn{align-self:stretch;margin-inline:-8px}
   .act-foot{align-self:stretch}
-  .tcell{grid-column:1/7}
-  .join .mark{grid-column:2/6;grid-row:1;margin:0 0 40px}
-  .join h2{grid-column:1/7;grid-row:2;text-wrap:balance;font-size:clamp(2.1rem,9.2vw,2.6rem)}
-  .join h2 span{display:inline}
-  .links{grid-column:1/7;grid-row:3;margin-top:32px}
-  .link-row{grid-column:1/7}
-  .link-row strong,.link-row span{grid-column:1/7}
-  .link-row em{grid-column:1/7;grid-row:3;justify-self:start;margin-top:8px}
-  footer .brand,footer .foot-links,footer .where{grid-column:1/7;text-align:left}
-  footer .foot-links{justify-content:flex-start;flex-direction:column;gap:0}
+  .topics{background-image:url(art/night-phone.webp);padding-block:76px 84px}
+  .tcells{grid-template-columns:1fr;gap:26px}
+  .dawn h2{top:9.5%;width:auto;right:var(--gut);font-size:clamp(1.9rem,8.6vw,2.7rem)}
+  .dawn h2 span{display:inline}
+  .link-row{grid-template-columns:1fr;padding:28px 0 22px}
+  .link-row em{grid-column:1;grid-row:3;justify-self:start;margin:10px 0 0 -10px}
+  footer{grid-template-columns:1fr}
+  .foot-links{justify-content:flex-start;flex-direction:column;gap:0}
+  .where{grid-column:1}
 }
-@media (max-height:800px) and (min-width:761px){
-  .stage{padding-block:104px 4vh}
-  .glyph{font-size:min(20vw,31svh)}
-  .stage-foot h1{font-size:clamp(2.4rem,min(6vw,10svh),7rem)}
+/* tall, narrow windows get the upright painting */
+@media (max-aspect-ratio:3/4){
+  .scene{--ar:.4616;--lamp:.5489;--lx:.5;--bw:1.378;--lmin:23.4rem;right:auto;left:50%;margin-left:calc(var(--w) / -2)}
+  .lamp-btn{left:calc(var(--lx) * 100% - 9%);width:18%;height:27%}
+  .hero-text{width:auto;right:var(--gut)}
 }
-@media (max-width:760px) and (max-height:650px){
-  .stage{padding-block:88px 3vh;gap:10px}
-  .word{margin:6px 0 8px}
+@media (max-aspect-ratio:3/4) and (min-width:761px){
+  .scene{--lmin:33rem}
+  .hero-text h1{font-size:clamp(3.4rem,8.4vw,5rem)}
+  .intro{max-width:36rem;font-size:1.3rem}
+  .hero-next{font-size:1.45rem}
 }
-@media (prefers-reduced-motion:reduce){
-  .run{height:auto}.stage{position:relative;height:auto;gap:48px}
-  .word{transition:none}
-  .cell::before,.cell::after,.crop::before,.crop::after{transition:none}
+@media (max-height:480px) and (min-width:600px){
+  .hero-text{top:62px}
+  .hero-text h1{font-size:2.1rem}
+  .intro{font-size:.95rem;margin-top:8px;max-width:27rem}
+  .hero-next{font-size:1rem;margin-top:8px}
 }
-
-/* Full-screen wordmark variation: the question takes over as the page scrolls. */
-.full-run{height:240vh}
-.full-stage{display:grid;place-items:center;padding:0;overflow:hidden;isolation:isolate}
-.full-stage::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse 60% 48% at 54% 48%,rgba(95,196,175,.065),transparent 78%)}
-.full-hero-variation #wordmark{opacity:0}
-.full-word{position:absolute;left:50%;top:50%;display:flex;align-items:baseline;white-space:nowrap;
-  color:var(--cream);font:900 min(24vw,44svh)/.78 var(--font);letter-spacing:0;
-  transform:translate(-50%,-50%);transform-origin:center}
-.full-row{display:flex;align-items:baseline}
-.full-word > .ai-row{color:var(--ai)}
-.hero-letter{position:relative;display:block;margin-right:-.025em}
-.hero-letter small{position:absolute;left:.08em;top:calc(100% + 14px);color:var(--cream);
-  font:700 clamp(1.1rem,1.9vw,1.75rem)/1.2 var(--font);letter-spacing:0;opacity:0;
-  transform:translateY(9px);transition:opacity .32s ease,transform .32s ease}
-.hero-letter small.revealed{opacity:var(--labels-opacity,1);transform:none}
-@media (prefers-reduced-motion:no-preference){
-  .hero-letter.locked{animation:full-seat .4s ease-out}
-  @keyframes full-seat{0%{transform:translateY(-.03em) scale(1.035)}60%{transform:translateY(.008em) scale(.995)}100%{transform:none}}
-}
-.full-message{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
-  width:min(100%,1440px);padding:96px var(--gut) 70px;opacity:0;transform:translateY(60px) scale(.86);
-  transform-origin:left center;pointer-events:none;will-change:transform,opacity}
-.full-message h1{margin:0;max-width:14ch;font:800 clamp(3.5rem,9.5vw,9rem)/.91 var(--font);letter-spacing:-.035em;text-wrap:balance}
-.full-message .intro{margin:clamp(24px,4vh,42px) 0 0;max-width:42rem;text-wrap:pretty;font-size:clamp(1.08rem,1.45vw,1.4rem)}
-.full-message .hero-next{margin:28px 0 0}
-@media (max-width:760px){
-  .full-word{flex-direction:column;align-items:center;font-size:35vw;line-height:.82;letter-spacing:0}
-  .hero-letter{margin-right:-.05em}
-  .full-row.ai-row{position:absolute;top:calc(100% + 36px);left:50%;margin-top:0;transform:translateX(-50%)}
-  .hero-letter small{left:.02em;top:calc(100% + 5px);font-size:.85rem}
-  .full-message{padding:100px var(--gut) 68px;transform-origin:left center}
-  .full-message h1{font-size:clamp(3rem,11vw,5rem);line-height:.94}
-  .full-message .intro{font-size:1.03rem;line-height:1.5}
-  .full-message .hero-next{font-size:1.1rem}
-}
-@media (max-width:760px) and (max-height:650px){
-  .full-message{padding-block:76px 34px}
-  .full-message h1{font-size:clamp(2.5rem,10vw,4rem)}
-  .full-message .intro{margin-top:16px;font-size:.94rem}
-  .full-message .hero-next{margin-top:12px}
+@media (max-width:760px) and (max-height:700px){
+  .hero-text{top:66px}
+  .hero-text h1{font-size:clamp(2rem,9.6vw,2.6rem)}
+  .intro{font-size:.96rem;margin-top:10px}
+  .hero-next{font-size:1.02rem;margin-top:10px}
+  .scene{--lmin:20rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .full-run{height:auto}
-  .full-stage{min-height:100svh;padding:120px var(--gut) 72px;display:flex;flex-direction:column;gap:60px;overflow:visible}
-  .full-word{position:relative;left:auto;top:auto;font-size:min(18vw,22svh);transform:none!important;opacity:1!important}
-  .hero-letter small{opacity:1!important;transform:none;transition:none}
-  .hero-letter{animation:none!important}
-  .full-message{width:100%;padding:0;transform:none!important;opacity:1!important;pointer-events:auto!important}
-}
-@media (max-width:760px) and (prefers-reduced-motion:reduce){
-  .full-word{font-size:min(25vw,22svh)}
-  .hero-letter{width:.72em;margin-right:0;text-align:center}
-  .full-row.ai-row{position:relative;top:auto;left:auto;transform:none;margin-top:36px}
-  .hero-letter small{left:50%;font-size:.6rem;white-space:nowrap;transform:translateX(-50%)}
+  .hero{height:auto}
+  .stage{position:relative}
 }
 </style>
-<noscript><style>
-  .full-run{height:auto}.full-stage{position:relative;height:auto;min-height:100svh;display:flex;flex-direction:column;gap:48px;padding:120px var(--gut) 72px;overflow:visible}
-  .full-word{position:relative;left:auto;top:auto;transform:none;font-size:min(18vw,22svh)}
-  .hero-letter small{opacity:1;transform:none}
-  .full-message{opacity:1;transform:none;pointer-events:auto;padding:0}
-  #wordmark{opacity:1!important}
-  @media (max-width:760px){
-    .full-word{font-size:min(25vw,22svh)}
-    .hero-letter{width:.72em;margin-right:0;text-align:center}
-    .hero-letter small{left:50%;font-size:.6rem;white-space:nowrap;transform:translateX(-50%)}
-    .full-row.ai-row{position:relative;top:auto;left:auto;transform:none;margin-top:36px}
-  }
-</style></noscript>
+<noscript><style>.hero{height:auto}.stage{position:relative}</style></noscript>
 </head>
-<body class="gridlines full-hero-variation">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top grid" id="top">
+<header class="top" id="top">
   <a class="brand" href="#main" aria-label="SAFEAI home">
-    <svg viewBox="100 205 824 405" aria-hidden="true"><defs><clipPath id="lh-a"><path d="M512 311 L552 340 L581 570 L444 570 L472 340Z"/></clipPath></defs><g class="beacon"><path d="M113 214 L488 242.5 L488 260.5 L113 289Z" fill="#68CCBC"/><path d="M911 214 L536 242.5 L536 260.5 L911 289Z" fill="#68CCBC"/><circle cx="512" cy="251.5" r="27.5" fill="#68CCBC"/></g><path d="M312 601 C450 575.7 574 575.7 712 601 C574 599.7 450 599.7 312 601Z" fill="#FFFFFF"/><path d="M512 311 L552 340 L581 570 L444 570 L472 340Z" fill="#FFFFFF"/><g clip-path="url(#lh-a)"><rect x="100" y="359" width="824" height="19" fill="#17233F"/><path d="M100 564.2 L924 308.8 L924 288.8 L100 544.2Z" fill="#17233F"/><path d="M100 628.2 L924 372.8 L924 352.8 L100 608.2Z" fill="#17233F"/><path d="M100 694.7 L924 439.3 L924 419.3 L100 674.7Z" fill="#17233F"/></g></svg>
-    <span class="wordmark" id="wordmark">SAFE<b>AI</b></span>
+    <svg class="mark" viewBox="100 205 824 405" aria-hidden="true"><defs><mask id="lh-a"><path d="M512 311 L552 340 L581 570 L444 570 L472 340Z" fill="#fff"/><g fill="#000"><rect x="100" y="359" width="824" height="19"/><path d="M100 564.2 L924 308.8 L924 288.8 L100 544.2Z"/><path d="M100 628.2 L924 372.8 L924 352.8 L100 608.2Z"/><path d="M100 694.7 L924 439.3 L924 419.3 L100 674.7Z"/></g></mask></defs><g class="beacon"><path d="M113 214 L488 242.5 L488 260.5 L113 289Z"/><path d="M911 214 L536 242.5 L536 260.5 L911 289Z"/><circle cx="512" cy="251.5" r="27.5"/></g><path class="tower" d="M312 601 C450 575.7 574 575.7 712 601 C574 599.7 450 599.7 312 601Z"/><rect class="tower" x="440" y="305" width="145" height="270" mask="url(#lh-a)"/></svg>
+    <span class="wordmark">SAFE<b>AI</b></span>
   </a>
   <nav aria-label="Main"><a href="#do">What we do</a><a href="#topics">Topics</a><a href="#join">Links</a><a class="pill" href="https://docs.google.com/forms/d/e/1FAIpQLScEQC5fjY1pLoIiHe7oEglVHq4ocKCPFOKRB8WHU27Vs_CKjw/viewform">Join</a></nav>
 </header>
 
 <main id="main">
-<section class="run full-run" aria-labelledby="hero-title">
-  <div class="stage full-stage">
-    <div class="full-word" id="full-word" role="img" aria-label="SAFEAI: Safety, Alignment, Future, Ethics">
-      <span class="full-row"><span class="hero-letter">S<small>Safety</small></span><span class="hero-letter">A<small>Alignment</small></span><span class="hero-letter">F<small>Future</small></span><span class="hero-letter">E<small>Ethics</small></span></span>
-      <span class="full-row ai-row"><span class="hero-letter">A</span><span class="hero-letter">I</span></span>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="stage">
+    <div class="scene">
+      <picture><source media="(max-aspect-ratio:3/4)" srcset="art/hero-phone-dusk.webp"><img class="dusk" src="art/hero-desk-dusk.webp" width="2200" height="1375" alt="A painting of a striped lighthouse on a headland at dusk, its lamp just lit, with small boats out on the sea." fetchpriority="high"></picture>
+      <picture><source media="(max-aspect-ratio:3/4)" srcset="art/hero-phone-night.webp"><img class="night" src="art/hero-desk-night.webp" width="2200" height="1375" alt="" decoding="async" fetchpriority="low"></picture>
+      <div class="beams" id="beams"><i></i></div>
+      <div class="bloom"></div>
+      <picture><source media="(max-aspect-ratio:3/4)" srcset="art/hero-phone-net.webp"><img class="net" src="art/hero-desk-net.webp" width="2200" height="1375" alt="" decoding="async" fetchpriority="low"></picture>
+      <button class="lamp-btn" id="lamp-btn" type="button" aria-label="Turn the lighthouse lamp"></button>
     </div>
-    <div class="full-message" id="full-message">
+    <div class="hero-text">
       <h1 id="hero-title">How do we<br>make AI go well?</h1>
       <p class="intro">SAFEAI is a student club at the University of Arizona for those who want to understand AI safety and help work on it.</p>
       <a class="hero-next" id="hero-next" href="#do"><span class="nw">Meetings every</span> <b class="nw">Friday at 5 PM</b><span class="nw">, ECON 307</span></a>
@@ -297,61 +236,65 @@ footer .where{grid-column:1/7;margin:0;padding-top:20px;border-top:1px solid rgb
   </div>
 </section>
 
-<section class="do paper gridlines" id="do" aria-labelledby="do-title">
-  <div class="grid">
-    <h2 id="do-title">What we do this semester</h2>
-    <div class="acts">
-      <article class="act">
-        <h3>General meetings</h3>
-        <p class="key">Fridays at 5 PM, ECON 307</p>
-        <p>Each week we discuss a different topic in AI safety. On many weeks, a discussion will follow a member presentation.</p>
-        <div class="act-foot">
-          <p class="next-line" id="next-line">Next meeting: this Friday</p>
-          <button class="btn btn-line" id="ics" type="button">Add to calendar</button>
-        </div>
-      </article>
-      <article class="act">
-        <h3>Reading group</h3>
-        <p class="key">Applications open</p>
-        <p>Read and discuss key AI safety texts together; an add-on to the Friday meetings.</p>
-        <div class="act-foot"><a class="btn btn-line" href="https://docs.google.com/forms/d/e/1FAIpQLSd7O7YxbKi6prPjJxUuncsJqWGF_Nl_5pxbg3JHQ9tgPQ3oug/viewform?usp=dialog">Apply</a></div>
-      </article>
-      <article class="act">
-        <h3>One-on-one guidance</h3>
-        <p class="key">Message us to set one up</p>
-        <p>Meet with our club facilitators to learn about what a career in AI safety looks like, alongside how to decide your personal path to one.</p>
-        <div class="act-foot"><a class="btn btn-line" href="https://www.instagram.com/ua_safeai">Message us on Instagram</a></div>
-      </article>
+<section class="do" id="do" aria-labelledby="do-title">
+  <h2 id="do-title">What we do this semester</h2>
+  <div class="acts">
+    <article class="act">
+      <img class="spot" src="art/spot-meetings.webp" width="760" height="520" alt="A painting of a cottage at dusk with its windows lit and its door open, a lighthouse behind it." loading="lazy" decoding="async">
+      <h3>General meetings</h3>
+      <p class="key">Fridays at 5 PM, ECON 307</p>
+      <p>Each week we discuss a different topic in AI safety. On many weeks, a discussion will follow a member presentation.</p>
+      <div class="act-foot">
+        <p class="next-line" id="next-line">Next meeting: this Friday</p>
+        <button class="btn" id="ics" type="button">Add to calendar</button>
+      </div>
+    </article>
+    <article class="act">
+      <img class="spot" src="art/spot-reading.webp" width="760" height="520" alt="A painting of an open book on a table beside a lit lantern." loading="lazy" decoding="async">
+      <h3>Reading group</h3>
+      <p class="key">Applications open</p>
+      <p>Read and discuss key AI safety texts together; an add-on to the Friday meetings.</p>
+      <div class="act-foot"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSd7O7YxbKi6prPjJxUuncsJqWGF_Nl_5pxbg3JHQ9tgPQ3oug/viewform?usp=dialog">Apply</a></div>
+    </article>
+    <article class="act">
+      <img class="spot" src="art/spot-guidance.webp" width="760" height="520" alt="A painting of two sailing boats side by side on evening water, heading for a lighthouse." loading="lazy" decoding="async">
+      <h3>One-on-one guidance</h3>
+      <p class="key">Message us to set one up</p>
+      <p>Meet with our club facilitators to learn about what a career in AI safety looks like, alongside how to decide your personal path to one.</p>
+      <div class="act-foot"><a class="btn" href="https://www.instagram.com/ua_safeai">Message us on Instagram</a></div>
+    </article>
+  </div>
+</section>
+
+<section class="topics" id="topics" aria-labelledby="t-title">
+  <div class="wrap">
+    <h2 id="t-title">What we talk about</h2>
+    <picture class="netpic"><source media="(max-width:760px)" srcset="art/network-phone.webp" width="760" height="590"><img class="netimg" src="art/network-desk.webp" width="1320" height="592" alt="A painted neural network: points of light joined by threads, with one path through them traced in warm light." loading="lazy" decoding="async"></picture>
+    <div class="tcells">
+      <div class="tcell"><h3>Alignment</h3><p>How do we get AI systems to do what we actually want?</p></div>
+      <div class="tcell"><h3>Interpretability and evaluations</h3><p>How do we see what a model is doing inside? How do we design effective tests?</p></div>
+      <div class="tcell"><h3>Ethics and governance</h3><p>How should AI be built, used, and overseen?</p></div>
+      <div class="tcell"><h3>Research, policy, and careers</h3><p>Where does AI safety work happen? How can students get involved?</p></div>
     </div>
   </div>
 </section>
 
-<section class="topics grid" id="topics" aria-labelledby="t-title">
-  <h2 id="t-title">What we talk about</h2>
-  <div class="tcells">
-    <div class="tcell"><h3>Alignment</h3><p>How do we get AI systems to do what we actually want?</p></div>
-    <div class="tcell"><h3>Interpretability and evaluations</h3><p>How do we see what a model is doing inside? How do we design effective tests?</p></div>
-    <div class="tcell"><h3>Ethics and governance</h3><p>How should AI be built, used, and overseen?</p></div>
-    <div class="tcell"><h3>Research, policy, and careers</h3><p>Where does AI safety work happen? How can students get involved?</p></div>
-  </div>
-</section>
-
-<section class="join gridlines" id="join" aria-labelledby="j-title">
-  <div class="grid">
+<section class="join" id="join" aria-labelledby="j-title">
+  <figure class="dawn">
+    <picture><source media="(max-width:760px)" srcset="art/dawn-phone.webp" width="800" height="1160"><img src="art/dawn-desk.webp" width="2200" height="1060" alt="A painting of the same coast at sunrise: a small town on a green hill, boats heading out over bright water, the lighthouse in the distance." loading="lazy" decoding="async"></picture>
     <h2 id="j-title"><span>Everyone will live with how this goes;</span> <span>help it go well.</span></h2>
-    <svg class="mark" viewBox="100 205 824 405" aria-hidden="true"><defs><clipPath id="lh-b"><path d="M512 311 L552 340 L581 570 L444 570 L472 340Z"/></clipPath></defs><g class="beacon"><path d="M113 214 L488 242.5 L488 260.5 L113 289Z" fill="#17233F"/><path d="M911 214 L536 242.5 L536 260.5 L911 289Z" fill="#17233F"/><circle cx="512" cy="251.5" r="27.5" fill="#17233F"/></g><path d="M312 601 C450 575.7 574 575.7 712 601 C574 599.7 450 599.7 312 601Z" fill="#17233F"/><path d="M512 311 L552 340 L581 570 L444 570 L472 340Z" fill="#17233F"/><g clip-path="url(#lh-b)"><rect x="100" y="359" width="824" height="19" fill="#5FC4AF"/><path d="M100 564.2 L924 308.8 L924 288.8 L100 544.2Z" fill="#5FC4AF"/><path d="M100 628.2 L924 372.8 L924 352.8 L100 608.2Z" fill="#5FC4AF"/><path d="M100 694.7 L924 439.3 L924 419.3 L100 674.7Z" fill="#5FC4AF"/></g></svg>
-    <nav class="links" aria-label="Links">
-      <a class="link-row" href="https://docs.google.com/forms/d/e/1FAIpQLScEQC5fjY1pLoIiHe7oEglVHq4ocKCPFOKRB8WHU27Vs_CKjw/viewform"><strong>Mailing list</strong><span>Hear about meetings and events.</span><em>Sign up</em></a>
-      <a class="link-row" href="https://docs.google.com/forms/d/e/1FAIpQLSd7O7YxbKi6prPjJxUuncsJqWGF_Nl_5pxbg3JHQ9tgPQ3oug/viewform?usp=dialog"><strong>Reading group</strong><span>This semester's reading group.</span><em>Apply</em></a>
-      <a class="link-row" href="https://www.instagram.com/ua_safeai"><strong>Instagram</strong><span>@ua_safeai, where meeting topics go up first.</span><em>Follow</em></a>
-    </nav>
-  </div>
+  </figure>
+  <nav class="links" aria-label="Links">
+    <a class="link-row" href="https://docs.google.com/forms/d/e/1FAIpQLScEQC5fjY1pLoIiHe7oEglVHq4ocKCPFOKRB8WHU27Vs_CKjw/viewform"><strong>Mailing list</strong><span>Hear about meetings and events.</span><em>Sign up</em></a>
+    <a class="link-row" href="https://docs.google.com/forms/d/e/1FAIpQLSd7O7YxbKi6prPjJxUuncsJqWGF_Nl_5pxbg3JHQ9tgPQ3oug/viewform?usp=dialog"><strong>Reading group</strong><span>This semester's reading group.</span><em>Apply</em></a>
+    <a class="link-row" href="https://www.instagram.com/ua_safeai"><strong>Instagram</strong><span>@ua_safeai, where meeting topics go up first.</span><em>Follow</em></a>
+  </nav>
 </section>
 </main>
 
-<footer class="grid">
+<footer>
   <a class="brand" href="#main" aria-label="SAFEAI home">
-    <svg viewBox="100 205 824 405" aria-hidden="true"><defs><clipPath id="lh-c"><path d="M512 311 L552 340 L581 570 L444 570 L472 340Z"/></clipPath></defs><path d="M113 214 L488 242.5 L488 260.5 L113 289Z" fill="#68CCBC"/><path d="M911 214 L536 242.5 L536 260.5 L911 289Z" fill="#68CCBC"/><circle cx="512" cy="251.5" r="27.5" fill="#68CCBC"/><path d="M312 601 C450 575.7 574 575.7 712 601 C574 599.7 450 599.7 312 601Z" fill="#FFFFFF"/><path d="M512 311 L552 340 L581 570 L444 570 L472 340Z" fill="#FFFFFF"/><g clip-path="url(#lh-c)"><rect x="100" y="359" width="824" height="19" fill="#0D1526"/><path d="M100 564.2 L924 308.8 L924 288.8 L100 544.2Z" fill="#0D1526"/><path d="M100 628.2 L924 372.8 L924 352.8 L100 608.2Z" fill="#0D1526"/><path d="M100 694.7 L924 439.3 L924 419.3 L100 674.7Z" fill="#0D1526"/></g></svg>
+    <svg class="mark" viewBox="100 205 824 405" aria-hidden="true"><defs><mask id="lh-c"><path d="M512 311 L552 340 L581 570 L444 570 L472 340Z" fill="#fff"/><g fill="#000"><rect x="100" y="359" width="824" height="19"/><path d="M100 564.2 L924 308.8 L924 288.8 L100 544.2Z"/><path d="M100 628.2 L924 372.8 L924 352.8 L100 608.2Z"/><path d="M100 694.7 L924 439.3 L924 419.3 L100 674.7Z"/></g></mask></defs><g class="beacon"><path d="M113 214 L488 242.5 L488 260.5 L113 289Z"/><path d="M911 214 L536 242.5 L536 260.5 L911 289Z"/><circle cx="512" cy="251.5" r="27.5"/></g><path class="tower" d="M312 601 C450 575.7 574 575.7 712 601 C574 599.7 450 599.7 312 601Z"/><rect class="tower" x="440" y="305" width="145" height="270" mask="url(#lh-c)"/></svg>
     <span class="wordmark">SAFE<b>AI</b></span>
   </a>
   <nav class="foot-links" aria-label="Footer"><a href="https://docs.google.com/forms/d/e/1FAIpQLScEQC5fjY1pLoIiHe7oEglVHq4ocKCPFOKRB8WHU27Vs_CKjw/viewform">Mailing list</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSd7O7YxbKi6prPjJxUuncsJqWGF_Nl_5pxbg3JHQ9tgPQ3oug/viewform?usp=dialog">Reading group</a><a href="https://www.instagram.com/ua_safeai">Instagram</a></nav>
@@ -359,13 +302,14 @@ footer .where{grid-column:1/7;margin:0;padding-top:20px;border-top:1px solid rgb
 </footer>
 
 <script>
-// A click sends a lighthouse beacon through one sweep; another click restarts it.
-// Works for the header logo and the lighthouse in the join section.
+// A click sends a lighthouse through one sweep; another click restarts it. Works for the logo in
+// the header and footer, and for the painted lighthouse in the hero (its beams turn once, fast).
 (function(){
-  [[document.querySelector('.top .brand'), document.querySelector('.top .brand svg')],
-   [document.querySelector('.join .mark'), document.querySelector('.join .mark')]].forEach(([target, icon]) => {
-    target.addEventListener('click', () => {
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.brand').forEach(brand => {
+    const icon = brand.querySelector('.mark');
+    brand.addEventListener('click', () => {
+      if (still()) return;
       icon.classList.remove('surveying');
       void icon.getBoundingClientRect().width;
       icon.classList.add('surveying');
@@ -374,6 +318,14 @@ footer .where{grid-column:1/7;margin:0;padding-top:20px;border-top:1px solid rgb
       if (event.animationName === 'lighthouse-survey') icon.classList.remove('surveying');
     });
   });
+  const beams = document.getElementById('beams');
+  document.getElementById('lamp-btn').addEventListener('click', () => {
+    if (still()) return;
+    beams.classList.remove('quick');
+    void beams.getBoundingClientRect().width;
+    beams.classList.add('quick');
+  });
+  beams.addEventListener('animationend', () => beams.classList.remove('quick'));
 })();
 
 // ---- General meetings: Fridays at 5 PM in ECON 307, during the fall and spring semesters. ----
@@ -450,185 +402,27 @@ const NO_MEETING = [
   });
 })();
 
-// The letters start in their columns, then lock in and reveal their labels as scrolling begins.
-// They close up and fly into the header while the question grows.
+// The hero stays pinned for one screen of scrolling while the dusk painting fades into the night
+// one (the same brush strokes in other colours), the beams brighten and the constellation comes out.
 (function(){
-  if (document.body.classList.contains('full-hero-variation')) return;
-  const run = document.querySelector('.run'), stage = document.querySelector('.stage');
-  const cells = [...document.querySelectorAll('.cell')], reals = cells.map(c => c.querySelector('.real'));
-  const words = [...document.querySelectorAll('.word')], letters = document.querySelector('.letters');
-  const header = document.getElementById('top');
-  const wordmark = document.getElementById('wordmark');
-  const h1 = document.getElementById('hero-title'), lines = [...h1.querySelectorAll('.ln')], foot = document.getElementById('foot');
+  const hero = document.querySelector('.hero'), header = document.getElementById('top');
+  const night = hero.querySelector('.night'), net = hero.querySelector('.net'), beams = document.getElementById('beams');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = v => Math.min(1, Math.max(0, v));
-  const smooth = t => t * t * (3 - 2 * t);
-  const locked = cells.map(() => false);
-  let grow = 1, lift = 0, tall = 0, full = 0, targets = [];
-  const word = {S: 1, O: {x: 0, y: 0}, T: {x: 0, y: 0}};
-
-  function measure(){
-    reals.forEach(el => { el.style.transform = 'none'; el.style.transformOrigin = '0 0'; });
-    foot.style.transform = ''; foot.style.rowGap = ''; h1.style.transform = 'none'; h1.style.fontSize = ''; h1.style.marginTop = '';
-    // the question is set at its final size and scaled down, so it is always drawn sharp
-    const base = parseFloat(getComputedStyle(h1).fontSize);
-    const w = Math.max(...lines.map(l => l.getBoundingClientRect().width));
-    grow = Math.max(1, Math.min(1.8, (h1.clientWidth - 4) / w));
-    h1.style.fontSize = `${base * grow}px`;
-    full = base * grow;
-    foot.style.rowGap = `${Math.round(full * .3)}px`;   // clears the descenders at full size
-    tall = h1.offsetHeight;
-    const st = stage.getBoundingClientRect(), fr = foot.getBoundingClientRect();
-    const head = header.offsetHeight;
-    lift = Math.min(0, head + (innerHeight - head - fr.height) / 2 - (fr.top - st.top));
-    // where each letter lands: the matching character of the header wordmark
-    // The word travels as one rigid piece: letters close up side by side on the first row,
-    // then the whole word scales and moves together, so no letter ever drifts from its neighbours.
-    const rects = reals.map(el => { const r = el.getBoundingClientRect(); return {left: r.left, top: r.top - st.top, width: r.width, height: r.height}; });
-    let x = rects[0].left;
-    const row = rects[0].top;
-    targets = rects.map(r => { const p = {x, y: row}; x += r.width; return {r, p}; });
-    const wm = wordmark.getBoundingClientRect();
-    word.S = wm.width / (x - rects[0].left);
-    word.O = targets[0].p;
-    word.T = {x: wm.left - word.O.x, y: wm.top + wm.height / 2 - word.S * rects[0].height / 2 - word.O.y};
-  }
-
-  function frame(){
-    const span = run.offsetHeight - innerHeight;
-    const P = reduce ? 1 : clamp(-run.getBoundingClientRect().top / span);
-    const p = reduce ? 1 : clamp(P / .32);
-    const h = reduce ? 0 : smooth(clamp((P - .36) / .56));
-
-    cells.forEach((cell, i) => {
-      const el = reals[i];
-      const local = clamp(p / (.28 + .13 * i));
-      if (!locked[i] && local >= 1) locked[i] = true;
-      else if (locked[i] && local < .97) locked[i] = false;
-      cell.classList.toggle('locked', locked[i]);
-      if (i < words.length) words[i].classList.toggle('shown', locked[i]);
-      if (h > 0) {
-        const {r, p} = targets[i], m = smooth(clamp((h - .35) / .47));
-        const ax = smooth(clamp(h / .3)), ay = smooth(clamp((h - .2) / .15));        // close sideways, then (on phones) AI rises to join SAFE
-        const {S, O, T} = word, sc = 1 + (S - 1) * m;
-        const cx = r.left + (p.x - r.left) * ax, cy = r.top + (p.y - r.top) * ay;
-        const fx = O.x + T.x * m + sc * (cx - O.x), fy = O.y + T.y * m + sc * (cy - O.y); // moving as one
-        el.style.transformOrigin = '0 0';
-        el.style.transform = `translate(${(fx - r.left).toFixed(2)}px,${(fy - r.top).toFixed(2)}px) scale(${sc.toFixed(4)})`;
-        el.style.opacity = (1 - clamp((h - .82) / .1)).toFixed(3);
-      } else {
-        el.style.transformOrigin = '0 0';
-        el.style.opacity = '';
-        el.style.transform = 'none';
-      }
-    });
-
-    letters.style.setProperty('--chrome', (1 - clamp(h * 3)).toFixed(3));
-    wordmark.style.opacity = reduce ? 1 : clamp((h - .82) / .1).toFixed(3);
-    const sc = 1 / grow + (1 - 1 / grow) * h;
-    h1.style.transform = `scale(${sc.toFixed(4)})`;
-    h1.style.marginTop = `${(-tall * (1 - sc)).toFixed(1)}px`;   // the layout box follows the drawn size, so nothing below is pushed off screen
-    foot.style.rowGap = `${Math.max(16, full * sc * .3).toFixed(1)}px`;
-    foot.style.transform = h ? `translateY(${(lift * h).toFixed(1)}px)` : '';
-    header.classList.toggle('solid', reduce ? scrollY > 8 : P > .9);
-  }
-
-  const refresh = () => { measure(); frame(); };
-  refresh();
-  document.fonts && document.fonts.ready.then(refresh);
-  if (!reduce) addEventListener('scroll', () => requestAnimationFrame(frame), {passive: true});
-  addEventListener('resize', refresh);
-})();
-
-// Full-screen variation: SAFEAI owns the opening view, then the question takes focus.
-(function(){
-  const run = document.querySelector('.full-run');
-  if (!run) return;
-  const word = document.getElementById('full-word');
-  const safeRow = word.querySelector('.full-row');
-  const aiRow = word.querySelector('.ai-row');
-  const letters = [...word.querySelectorAll('.hero-letter')];
-  const labels = [...word.querySelectorAll('small')];
-  const message = document.getElementById('full-message');
-  const intro = message.querySelector('.intro');
-  const next = document.getElementById('hero-next');
-  const wordmark = document.getElementById('wordmark');
-  const header = document.getElementById('top');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = value => Math.min(1, Math.max(0, value));
-  const smooth = value => value * value * (3 - 2 * value);
+  const clamp = v => Math.min(1, Math.max(0, v)), smooth = t => t * t * (3 - 2 * t);
   let ticking = false;
-  let targetX = 0, targetY = 0, targetScale = 1;
-  let startSize = 0, startAiHeight = 0, startSafeHeight = 0;
-
-  function measure(){
-    word.style.fontSize = '';
-    startSize = parseFloat(getComputedStyle(word).fontSize);
-    startAiHeight = aiRow.offsetHeight;
-    startSafeHeight = safeRow.offsetHeight;
-    const mark = wordmark.getBoundingClientRect();
-    const mobile = matchMedia('(max-width:760px)').matches;
-    const fullWidth = mobile ? safeRow.offsetWidth + aiRow.offsetWidth : word.offsetWidth;
-    targetX = mobile ? mark.left + safeRow.offsetWidth * mark.width / fullWidth / 2 : mark.left + mark.width / 2;
-    targetY = mark.top + mark.height / 2;
-    targetScale = mark.width / fullWidth;
-    frame();
-  }
-
   function frame(){
     ticking = false;
-    const span = Math.max(1, run.offsetHeight - innerHeight);
-    const progress = reduce ? 1 : clamp(-run.getBoundingClientRect().top / span);
-    const retreat = smooth(clamp((progress - .36) / .34));
-    const settled = progress >= .7;
-    const reveal = smooth(clamp((progress - .6) / .14));
-    const details = smooth(clamp((progress - .66) / .12));
-
-    letters.forEach((letter, index) => {
-      const locked = reduce || progress >= .035 + .035 * index;
-      letter.classList.toggle('locked', locked);
-      if (index < labels.length) labels[index].classList.toggle('revealed', locked);
-    });
-    word.style.setProperty('--labels-opacity', (1 - smooth(clamp((progress - .34) / .08))).toFixed(3));
-
-    if (!reduce){
-      const mobile = matchMedia('(max-width:760px)').matches;
-      const startY = innerHeight / 2 - (mobile ? (startAiHeight + 36) / 2 : 0);
-      const x = innerWidth / 2 + (targetX - innerWidth / 2) * retreat;
-      const y = startY + (targetY - startY) * retreat;
-      const size = startSize * (1 + (targetScale - 1) * retreat);
-      word.style.fontSize = `${size.toFixed(2)}px`;
-      if (mobile){
-        aiRow.style.left = `${(50 + 50 * retreat).toFixed(2)}%`;
-        aiRow.style.top = `${((startSafeHeight * size / startSize + 36) * (1 - retreat)).toFixed(1)}px`;
-        aiRow.style.transform = `translateX(${(-50 * (1 - retreat)).toFixed(2)}%)`;
-      } else {
-        aiRow.style.left = '';
-        aiRow.style.top = '';
-        aiRow.style.transform = '';
-      }
-      word.style.left = `${x.toFixed(1)}px`;
-      word.style.top = `${y.toFixed(1)}px`;
-      word.style.transform = 'translate(-50%,-50%)';
-      word.style.opacity = settled ? '0' : '1';
-      message.style.transform = `translateY(${((1 - reveal) * 48).toFixed(1)}px)`;
-      message.style.opacity = reveal.toFixed(3);
-      message.style.pointerEvents = reveal > .85 ? 'auto' : 'none';
-      intro.style.opacity = details.toFixed(3);
-      next.style.opacity = details.toFixed(3);
-      next.tabIndex = details > .85 ? 0 : -1;
-    } else {
-      next.tabIndex = 0;
-    }
-    wordmark.style.opacity = reduce || settled ? '1' : '0';
-    header.classList.toggle('solid', reduce ? scrollY > 8 : settled);   // only once the word has landed, so the bar never covers it in flight
+    const rect = hero.getBoundingClientRect(), span = Math.max(1, rect.height - innerHeight);
+    const p = reduce ? 0 : clamp(-rect.top / span);
+    const dark = smooth(clamp(p / .62));
+    night.style.opacity = dark.toFixed(3);
+    beams.style.opacity = (.5 + .5 * dark).toFixed(3);
+    net.style.opacity = smooth(clamp((p - .3) / .45)).toFixed(3);
+    header.classList.toggle('solid', rect.bottom < 96);
   }
-
-  const schedule = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
-  measure();
-  document.fonts && document.fonts.ready.then(measure);
-  if (!reduce) addEventListener('scroll', schedule, {passive:true});
-  addEventListener('resize', measure);
+  frame();
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, {passive: true});
+  addEventListener('resize', frame);
 })();
 </script>
 </body>

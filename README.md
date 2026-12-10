@@ -4,7 +4,7 @@ Live: https://www.uasafeai.com
 Root domain: https://uasafeai.com (redirects to www)
 Vercel fallback: https://uasafeai.vercel.app
 
-Static website for the University of Arizona SAFEAI club. Public assets are in `dist/`. No dependency installation or build is needed. Run `node preview.mjs` for a local preview on http://127.0.0.1:4173.
+Static website for the University of Arizona SAFEAI club. Public assets are in `dist/`. No dependency installation or build is needed to serve it. Run `node preview.mjs [port]` for a local preview (default http://127.0.0.1:4173); it serves everything in `dist/`.
 
 ## Meetings and links
 
@@ -20,6 +20,36 @@ const NO_MEETING = [ '2026-10-30' ];                          // a Friday the cl
 When the university publishes the 2028-2029 calendar, add Fall 2028 and Spring 2029 to `TERMS`. Add `?now=2026-12-05` to the URL to preview the page as of another date.
 
 Links used on the page: mailing list (the Google Form that used to be called the interest form), the reading group interest form, and Instagram @ua_safeai. One-on-one guidance points people to Instagram messages.
+
+## Painted redesign (branch `design/painted-redesign`)
+
+Every picture on the page is painted by code in `art/`. There are no photographs, downloaded images or image generators. The copy, the links and the meeting logic are unchanged from `main`.
+
+What is on the page:
+
+- Hero: a lighthouse on a headland, pinned for one screen of scrolling. It is painted twice with the same brush strokes, once at dusk and once after dark, and the page fades from one to the other as it scrolls. The lamp's two beams turn slowly the whole time, and a constellation that is also a small neural network comes out around the lamp at night. Clicking the painted lighthouse turns the lamp once, quickly; clicking the logo still sweeps its beams.
+- What we do: three small studies (the keeper's cottage with its lights on, a book beside a lantern, two boats keeping company).
+- What we talk about: a panel of night sky with a painted neural network, one path through it traced in warm light.
+- Join: the same coast at sunrise, with the town under the lighthouse, above the three link rows.
+- Buttons sit on single brush strokes and the dividers are dry-brush lines.
+
+Type is Young Serif for headings and Schibsted Grotesk for text, from Google Fonts; the wordmark stays Arial Bold. `--paper` in `dist/index.html` must stay equal to `PAPER` in `art/engine.js`: it is the ground colour every painting leaves bare at its ragged edges. Visitors who prefer reduced motion get the dusk painting, unpinned, with still beams.
+
+### How the art is made
+
+`art/engine.js` is a stroke-based painter. A scene lists layers from back to front; each layer has a mask, a colour function and a direction field, and is covered in passes of brush strokes, large ones first. A stroke is a bundle of bristles (thin lines of slightly different colour with ragged ends). The same bristles are drawn into a height map, which is lit from the upper left at the end to give the paint its relief. The scenes are in `art/scenes/`:
+
+| File | Paints |
+|---|---|
+| `10-hero.js` | `hero-{desk,phone}-{dusk,night,net}.webp`, `beam.webp` |
+| `20-night.js` | `night-{desk,phone}.webp` (the sky panel), `network-{desk,phone}.webp` |
+| `30-dawn.js` | `dawn-{desk,phone}.webp` |
+| `40-brush.js` | `stroke-*.webp` (buttons), `rule-*.webp` (dividers) |
+| `50-spots.js` | `spot-{meetings,reading,guidance}.webp` |
+
+To repaint, run `node art/render.mjs` (everything) or `node art/render.mjs hero` (scenes whose name starts with "hero"). Add `--scale .5 --out some/folder` for a quick half-size proof. It needs Playwright, because the painting runs on a canvas in a headless browser; set `PLAYWRIGHT` to its folder if it is not installed here. The output is deterministic: the same code paints the same picture. If you move the lighthouse in `10-hero.js`, update `--lamp`, `--lx` and `--bw` on `.scene` in `dist/index.html` (the script prints the layout), since the beams are placed over the lamp with them.
+
+Page weight: about 0.6 MB for the first screen on a phone and 1.0 MB for the whole page; about 1.7 MB in total on a desktop.
 
 ## September 22 redesign
 
