@@ -27,10 +27,10 @@ Every picture on the page is painted by code in `art/`. There are no photographs
 
 What is on the page:
 
-- Hero: a lighthouse on a headland, pinned for one screen of scrolling. It is painted twice with the same brush strokes, once at dusk and once after dark, and the page fades from one to the other as it scrolls. The lamp's two beams turn slowly the whole time, and a constellation that is also a small neural network comes out around the lamp at night. Clicking the painted lighthouse turns the lamp once, quickly; clicking the logo still sweeps its beams.
+- Hero: a lighthouse on a headland, pinned for one screen of scrolling. It is painted twice with the same brush strokes, once at dusk and once after dark, and the page fades from one to the other as it scrolls. The lamp's two beams turn slowly the whole time. The side the words sit on is shaded so they stay readable at dusk, the painting's lightest moment. Clicking the painted lighthouse turns the lamp once, quickly; clicking the logo still sweeps its beams.
 - What we do: three small studies (the keeper's cottage with its lights on, a book beside a lantern, two boats keeping company).
-- What we talk about: a panel of night sky with a painted neural network, one path through it traced in warm light.
-- Join: the same coast at sunrise, with the town under the lighthouse, above the three link rows.
+- What we talk about: a panel of night sky with a small, sparse painted neural network, one path through it traced in warm light.
+- Join: the headline beside the three link rows, then the same coast at sunrise (the town under the lighthouse) as the page's last picture, so the links come before it.
 - Buttons sit on single brush strokes and the dividers are dry-brush lines.
 
 Type is Young Serif for headings and Schibsted Grotesk for text, from Google Fonts; the wordmark stays Arial Bold. `--paper` in `dist/index.html` must stay equal to `PAPER` in `art/engine.js`: it is the ground colour every painting leaves bare at its ragged edges. Visitors who prefer reduced motion get the dusk painting, unpinned, with still beams.
@@ -41,7 +41,7 @@ Type is Young Serif for headings and Schibsted Grotesk for text, from Google Fon
 
 | File | Paints |
 |---|---|
-| `10-hero.js` | `hero-{desk,phone}-{dusk,night,net}.webp`, `beam.webp` |
+| `10-hero.js` | `hero-{desk,phone}-{dusk,night}.webp`, `beam.webp` |
 | `20-night.js` | `night-{desk,phone}.webp` (the sky panel), `network-{desk,phone}.webp` |
 | `30-dawn.js` | `dawn-{desk,phone}.webp` |
 | `40-brush.js` | `stroke-*.webp` (buttons), `rule-*.webp` (dividers) |

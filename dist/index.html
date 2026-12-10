@@ -63,7 +63,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;color:var(--ink);margin:0}
   position:absolute;right:0;width:var(--w);height:var(--ih);
   bottom:min(0px,calc(100svh - var(--ih) + var(--ih) * var(--lamp) - var(--lmin)))}
 .scene img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.scene .night,.scene .net{opacity:0;will-change:opacity}
+.scene .night{opacity:0;will-change:opacity}
 .beams,.bloom{position:absolute;left:calc(var(--lx) * 100%);top:calc(var(--lamp) * 100%);pointer-events:none;mix-blend-mode:screen}
 .beams{width:calc(var(--bw) * 100%);aspect-ratio:1260/192;transform:translate(-50%,-50%);opacity:.5}
 .beams i{position:absolute;inset:0;background:url(art/beam.webp) center/100% 100% no-repeat}
@@ -80,12 +80,16 @@ h1,h2,h3{font-family:var(--display);font-weight:400;color:var(--ink);margin:0}
   @keyframes bloom{0%,50%,100%{opacity:.3;transform:translate(-50%,-50%) scale(.8)}25%,75%{opacity:1;transform:translate(-50%,-50%) scale(1.3)}}
 }
 .stage::before{content:"";position:absolute;inset:0 0 auto;height:150px;z-index:1;pointer-events:none;background:linear-gradient(rgba(10,16,44,.5),rgba(10,16,44,0))}
+/* dusk is the lightest moment: shade the side the words sit on so they read over the bright clouds */
+.stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(9,15,42,.72) 0,rgba(9,15,42,.64) 34%,rgba(9,15,42,.26) 54%,rgba(9,15,42,0) 68%);
+  -webkit-mask:linear-gradient(#000 66%,transparent 90%);mask:linear-gradient(#000 66%,transparent 90%)}
 .hero-text{position:absolute;z-index:2;left:var(--gut);top:clamp(92px,15svh,150px);width:min(48vw,52rem);color:var(--cream);
   text-shadow:0 1px 2px rgba(8,13,38,.35),0 2px 22px rgba(8,13,38,.5)}
 .hero-text::before{content:"";position:absolute;inset:-14% -22% -26% -30%;z-index:-1;pointer-events:none;
   background:radial-gradient(closest-side,rgba(12,20,54,.5),rgba(12,20,54,.3) 55%,rgba(12,20,54,0))}
 .hero-text h1{color:var(--cream);font-size:clamp(2.9rem,5.6vw,5.9rem);line-height:1;letter-spacing:-.012em}
-.intro{margin:clamp(18px,2.6svh,30px) 0 0;max-width:33rem;font-size:clamp(1.06rem,1.35vw,1.32rem);line-height:1.5;color:#EEF0E8;text-wrap:pretty}
+.intro{margin:clamp(18px,2.6svh,30px) 0 0;max-width:33rem;font-size:clamp(1.06rem,1.35vw,1.32rem);font-weight:500;line-height:1.5;color:#F4F5EE;text-wrap:pretty}
 .hero-next{display:inline-block;margin-top:clamp(18px,3svh,34px);font-weight:600;font-size:clamp(1.15rem,1.7vw,1.6rem);line-height:1.35;color:var(--cream);text-decoration:none}
 .hero-next b{font-weight:800;color:#C9F6E6;padding-bottom:.16em;background:url(art/rule-cream.webp) left bottom/100% .3em no-repeat}
 .hero-next .nw{white-space:nowrap}
@@ -119,22 +123,22 @@ button.btn{font:inherit;font-weight:700;border:0;cursor:pointer}
 .tcell h3{color:#fff;font-size:clamp(1.4rem,1.8vw,1.85rem);line-height:1.12;text-wrap:balance}
 .tcell p{margin:0;font-size:clamp(1.06rem,1.25vw,1.2rem);line-height:1.5;color:rgba(240,243,236,.86);text-wrap:pretty}
 
-/* ---------- join: the next morning ---------- */
-.join{padding-top:clamp(40px,5vw,84px)}
-.dawn{position:relative;margin:0}
+/* ---------- join: the words and links first, then the next morning as the page's last picture ---------- */
+.join{padding-top:clamp(56px,6.4vw,104px)}
+.join-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,72px);align-items:start;padding:0 var(--gut)}
+.join h2{font-size:clamp(2rem,3.7vw,3.9rem);line-height:1.04;letter-spacing:-.012em;text-wrap:balance}
+.join h2 span{display:block}
+.links{display:grid}
+.dawn{position:relative;margin:clamp(36px,4.4vw,72px) 0 0}
 .dawn img{display:block;width:100%;height:auto}
-.dawn h2{position:absolute;left:var(--gut);top:14%;width:min(60%,13.5em);font-size:clamp(2rem,4.5vw,4.7rem);line-height:1.03;letter-spacing:-.012em}
-.dawn h2 span{display:block}
-.links{padding:0 var(--gut) clamp(36px,4vw,64px);margin-top:clamp(6px,1.2vw,20px);display:grid}
 .link-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 28px;padding:30px 0 26px;color:var(--ink);text-decoration:none;
   background:url(art/rule-navy.webp) left top/100% 13px no-repeat}
-.link-row:first-child{background:none;padding-top:10px}
+.link-row:first-child{background:none;padding-top:0}
 .link-row strong{font:400 clamp(1.5rem,2.4vw,2.35rem)/1.1 var(--display)}
 .link-row span{grid-column:1;font-size:clamp(1.06rem,1.3vw,1.24rem);line-height:1.45;color:var(--ink-soft)}
 .link-row em{grid-column:2;grid-row:1/3;font-style:normal;font-size:clamp(1.05rem,1.3vw,1.25rem);min-height:60px;min-width:8.4em;padding:0 30px;color:var(--cream);background-image:url(art/stroke-navy.webp)}
 
-footer{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:20px 40px;padding:30px var(--gut) 40px;color:var(--ink);
-  background:url(art/rule-navy.webp) center top/calc(100% - 2 * var(--gut)) 13px no-repeat}
+footer{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:20px 40px;padding:30px var(--gut) 40px;color:var(--ink)}
 footer .brand svg{width:78px}
 footer .brand .wordmark{font-size:1.5rem}
 .foot-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 36px}
@@ -151,6 +155,7 @@ footer .brand .wordmark{font-size:1.5rem}
   .act p{max-width:52ch}
   .topics .wrap{display:block}
   .topics .netpic{display:block;margin:8px 0 4px}
+  .join-in{grid-template-columns:1fr;gap:22px}
   .tcells{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:760px){
@@ -167,8 +172,8 @@ footer .brand .wordmark{font-size:1.5rem}
   .act-foot{align-self:stretch}
   .topics{background-image:url(art/night-phone.webp);padding-block:76px 84px}
   .tcells{grid-template-columns:1fr;gap:26px}
-  .dawn h2{top:9.5%;width:auto;right:var(--gut);font-size:clamp(1.9rem,8.6vw,2.7rem)}
-  .dawn h2 span{display:inline}
+  .join h2{font-size:clamp(1.9rem,8.6vw,2.7rem)}
+  .join h2 span{display:inline}
   .link-row{grid-template-columns:1fr;padding:28px 0 22px}
   .link-row em{grid-column:1;grid-row:3;justify-self:start;margin:10px 0 0 -10px}
   footer{grid-template-columns:1fr}
@@ -177,6 +182,7 @@ footer .brand .wordmark{font-size:1.5rem}
 }
 /* tall, narrow windows get the upright painting */
 @media (max-aspect-ratio:3/4){
+  .stage::after{background:linear-gradient(rgba(9,15,42,.5) 0,rgba(9,15,42,.4) 40%,rgba(9,15,42,0) 70%);-webkit-mask:none;mask:none}
   .scene{--ar:.4616;--lamp:.5489;--lx:.5;--bw:1.378;--lmin:23.4rem;right:auto;left:50%;margin-left:calc(var(--w) / -2)}
   .lamp-btn{left:calc(var(--lx) * 100% - 9%);width:18%;height:27%}
   .hero-text{width:auto;right:var(--gut)}
@@ -225,7 +231,6 @@ footer .brand .wordmark{font-size:1.5rem}
       <picture><source media="(max-aspect-ratio:3/4)" srcset="art/hero-phone-night.webp"><img class="night" src="art/hero-desk-night.webp" width="2200" height="1375" alt="" decoding="async" fetchpriority="low"></picture>
       <div class="beams" id="beams"><i></i></div>
       <div class="bloom"></div>
-      <picture><source media="(max-aspect-ratio:3/4)" srcset="art/hero-phone-net.webp"><img class="net" src="art/hero-desk-net.webp" width="2200" height="1375" alt="" decoding="async" fetchpriority="low"></picture>
       <button class="lamp-btn" id="lamp-btn" type="button" aria-label="Turn the lighthouse lamp"></button>
     </div>
     <div class="hero-text">
@@ -280,15 +285,17 @@ footer .brand .wordmark{font-size:1.5rem}
 </section>
 
 <section class="join" id="join" aria-labelledby="j-title">
+  <div class="join-in">
+    <h2 id="j-title"><span>Everyone will live with how this goes;</span> <span>help it go well.</span></h2>
+    <nav class="links" aria-label="Links">
+      <a class="link-row" href="https://docs.google.com/forms/d/e/1FAIpQLScEQC5fjY1pLoIiHe7oEglVHq4ocKCPFOKRB8WHU27Vs_CKjw/viewform"><strong>Mailing list</strong><span>Hear about meetings and events.</span><em>Sign up</em></a>
+      <a class="link-row" href="https://docs.google.com/forms/d/e/1FAIpQLSd7O7YxbKi6prPjJxUuncsJqWGF_Nl_5pxbg3JHQ9tgPQ3oug/viewform?usp=dialog"><strong>Reading group</strong><span>This semester's reading group.</span><em>Apply</em></a>
+      <a class="link-row" href="https://www.instagram.com/ua_safeai"><strong>Instagram</strong><span>@ua_safeai, where meeting topics go up first.</span><em>Follow</em></a>
+    </nav>
+  </div>
   <figure class="dawn">
     <picture><source media="(max-width:760px)" srcset="art/dawn-phone.webp" width="800" height="1160"><img src="art/dawn-desk.webp" width="2200" height="1060" alt="A painting of the same coast at sunrise: a small town on a green hill, boats heading out over bright water, the lighthouse in the distance." loading="lazy" decoding="async"></picture>
-    <h2 id="j-title"><span>Everyone will live with how this goes;</span> <span>help it go well.</span></h2>
   </figure>
-  <nav class="links" aria-label="Links">
-    <a class="link-row" href="https://docs.google.com/forms/d/e/1FAIpQLScEQC5fjY1pLoIiHe7oEglVHq4ocKCPFOKRB8WHU27Vs_CKjw/viewform"><strong>Mailing list</strong><span>Hear about meetings and events.</span><em>Sign up</em></a>
-    <a class="link-row" href="https://docs.google.com/forms/d/e/1FAIpQLSd7O7YxbKi6prPjJxUuncsJqWGF_Nl_5pxbg3JHQ9tgPQ3oug/viewform?usp=dialog"><strong>Reading group</strong><span>This semester's reading group.</span><em>Apply</em></a>
-    <a class="link-row" href="https://www.instagram.com/ua_safeai"><strong>Instagram</strong><span>@ua_safeai, where meeting topics go up first.</span><em>Follow</em></a>
-  </nav>
 </section>
 </main>
 
@@ -403,10 +410,10 @@ const NO_MEETING = [
 })();
 
 // The hero stays pinned for one screen of scrolling while the dusk painting fades into the night
-// one (the same brush strokes in other colours), the beams brighten and the constellation comes out.
+// one (the same brush strokes in other colours), and the beams brighten.
 (function(){
   const hero = document.querySelector('.hero'), header = document.getElementById('top');
-  const night = hero.querySelector('.night'), net = hero.querySelector('.net'), beams = document.getElementById('beams');
+  const night = hero.querySelector('.night'), beams = document.getElementById('beams');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = v => Math.min(1, Math.max(0, v)), smooth = t => t * t * (3 - 2 * t);
   let ticking = false;
@@ -417,7 +424,6 @@ const NO_MEETING = [
     const dark = smooth(clamp(p / .62));
     night.style.opacity = dark.toFixed(3);
     beams.style.opacity = (.5 + .5 * dark).toFixed(3);
-    net.style.opacity = smooth(clamp((p - .3) / .45)).toFixed(3);
     header.classList.toggle('solid', rect.bottom < 96);
   }
   frame();

@@ -1,7 +1,6 @@
 // The hero: a lighthouse on a headland, painted twice with the same strokes: once at dusk, once
-// after dark. The page fades from the first to the second as it scrolls. Two more pieces are
-// painted on clear ground so the page can move them: the lamp's two beams, and a constellation
-// that is also a small neural network, fanned around the lamp.
+// after dark. The page fades from the first to the second as it scrolls. The lamp's two beams are
+// painted separately on clear ground so the page can swing them round.
 (function () {
 'use strict';
 const { Painter, rng, clamp, lerp, sstep, mix, ramp, fbm, cells, raster, region } = Paint;
@@ -14,14 +13,12 @@ function layoutFor(kind, W, H, S) {
     top: [[.455, .671], [.52, .655], [.60, .632], [.70, .616], [.90, .613], [1.02, .600]],
     shore: [.455, .668], grass: 34, starsBelow: .52,
     boats: [[.215, .085, 1.15], [.345, .19, 1.7], [.09, .035, .7]],
-    net: [{ a0: -30, a1: 56, flip: 1, radii: [230, 345, 460, 575], counts: [3, 5, 6, 8] }],
   };
   return {
     hz: .742 * H, tx: .50 * W, tb: .800 * H, k: .98 * S, glowX: .42 * W, glowW: .8 * W, cloudLeft: 0,
     top: [[-.06, .850], [.14, .838], [.30, .803], [.80, .800], [1.06, .822]],
     shore: null, grass: 420, starsBelow: .43,
     boats: [[.16, .25, .95], [.86, .45, 1.2]],
-    net: [{ a0: 14, a1: 62, flip: 1, radii: [170, 260, 350], counts: [2, 3, 4] }, { a0: 14, a1: 62, flip: -1, radii: [170, 260, 350], counts: [2, 3, 4] }],
   };
 }
 
@@ -290,40 +287,7 @@ function build(kind, scale) {
 
   const [dusk, nightC] = pt.finish({ relief: .0095 });
 
-  // ---------- the constellation, on clear ground ----------
-  const np = new Painter(W, H, { seed: seed + 7, S });
-  const NR = rng(seed + 77), nodes = [], edges = [];
-  for (const fan of L.net) {
-    const rings = fan.radii.map((r, ri) => {
-      const n = fan.counts[ri], ring = [];
-      for (let i = 0; i < n; i++) {
-        const a = lerp(fan.a0, fan.a1, n === 1 ? .5 : i / (n - 1)) + (NR() - .5) * (fan.a1 - fan.a0) / n * .5, rr = (r + (NR() - .5) * 46) * S, ar = a * Math.PI / 180;
-        const node = { x: lampX - fan.flip * Math.cos(ar) * rr, y: lampY + Math.sin(ar) * rr, b: .45 + NR() * .55 };
-        ring.push(node); nodes.push(node);
-      }
-      return ring;
-    });
-    for (let ri = 0; ri + 1 < rings.length; ri++) for (const a of rings[ri]) {
-      const near = rings[ri + 1].map(b => [Math.hypot(a.x - b.x, a.y - b.y), b]).sort((p, q) => p[0] - q[0]);
-      for (let j = 0; j < Math.min(near.length, ri === 0 ? 3 : 2); j++) edges.push([a, near[j][1]]);
-    }
-    for (const b of rings[rings.length - 1]) if (!edges.some(e => e[1] === b)) { const near = rings[rings.length - 2].map(a => [Math.hypot(a.x - b.x, a.y - b.y), a]).sort((p, q) => p[0] - q[0]); edges.push([near[0][1], b]); }
-  }
-  for (const [a, b] of edges) {
-    const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy), ang = Math.atan2(dy, dx), g = 8 * S;
-    np.mark((a.x + b.x) / 2, (a.y + b.y) / 2, ang, len - 2 * g, 1.5 * S, mix('#8FD9CB', '#DDF6EC', NR()), { wob: .02, dry: 0, rag: .05, taper: .1, trim: 0, fine: .8, alpha: .62 });
-  }
-  const nx = np.cx[0];
-  for (const n of nodes) {
-    const r = (3 + n.b * 3.4) * S, gr = nx.createRadialGradient(n.x, n.y, 0, n.x, n.y, r * 5.5);
-    gr.addColorStop(0, 'rgba(170,240,222,.5)'); gr.addColorStop(.4, 'rgba(120,215,198,.16)'); gr.addColorStop(1, 'rgba(120,215,198,0)');
-    nx.globalAlpha = 1; nx.fillStyle = gr; nx.beginPath(); nx.arc(n.x, n.y, r * 5.5, 0, 7); nx.fill();
-    if (n.b > .75) for (const a of [0, Math.PI / 2]) np.mark(n.x, n.y, a + .1, r * 6.5, 1.5 * S, '#EFFFF8', { wob: 0, taper: .9, rag: 0, fine: 1.1, alpha: .8 });
-    np.dot(n.x, n.y, r, mix('#F6FFF8', '#BFF0E2', 1 - n.b), 34);
-  }
-  const [net] = np.finish({ relief: .006, grain: 0 });
-
-  return { dusk, night: nightC, net, W, H, L: { lampX: lampX / W, lampY: lampY / H, k: k / W, tx: tx / W, tb: tb / H, hz: hz / H } };
+  return { dusk, night: nightC, W, H, L: { lampX: lampX / W, lampY: lampY / H, k: k / W, tx: tx / W, tb: tb / H, hz: hz / H } };
 }
 
 // The two beams, flared like the mark's: narrow at the lamp, wide at the far end. Painted on clear
@@ -346,11 +310,11 @@ function beams(scale) {
 
 Scenes['hero-desk'] = async ({ scale }) => {
   const r = build('desk', scale); console.log('layout desk ' + JSON.stringify(r.L));
-  return [{ file: 'hero-desk-dusk.webp', canvas: r.dusk, q: .74 }, { file: 'hero-desk-night.webp', canvas: r.night, q: .7 }, { file: 'hero-desk-net.webp', canvas: r.net, q: .8 }];
+  return [{ file: 'hero-desk-dusk.webp', canvas: r.dusk, q: .74 }, { file: 'hero-desk-night.webp', canvas: r.night, q: .7 }];
 };
 Scenes['hero-phone'] = async ({ scale }) => {
   const r = build('phone', scale); console.log('layout phone ' + JSON.stringify(r.L));
-  return [{ file: 'hero-phone-dusk.webp', canvas: r.dusk, q: .74 }, { file: 'hero-phone-night.webp', canvas: r.night, q: .7 }, { file: 'hero-phone-net.webp', canvas: r.net, q: .8 }];
+  return [{ file: 'hero-phone-dusk.webp', canvas: r.dusk, q: .74 }, { file: 'hero-phone-night.webp', canvas: r.night, q: .7 }];
 };
 Scenes['beam'] = async ({ scale }) => [{ file: 'beam.webp', canvas: beams(scale), q: .8 }];
 })();

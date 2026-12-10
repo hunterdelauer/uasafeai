@@ -27,44 +27,43 @@ function panel(kind, scale) {
   return pt.finish({ relief: .0085 })[0];
 }
 
-// The network, on clear ground.
+// The network, on clear ground. Kept sparse and quiet: a few layers, each node wired only to its
+// nearest neighbours in the next one, threads laid down as thin dry brush strokes rather than
+// ruled lines, and one path picked out in warm paint.
 function network(kind, scale) {
   const desk = kind === 'desk', W = Math.round((desk ? 1320 : 760) * scale), H = Math.round((desk ? 592 : 590) * scale), S = scale * (desk ? .846 : .76);
   const pt = new Painter(W, H, { seed: 61, S }), R = rng(desk ? 404 : 505), cx = pt.cx[0];
-  const counts = desk ? [3, 5, 7, 7, 6, 4, 2] : [3, 5, 6, 4, 2];
-  const x0 = (desk ? .1 : .12) * W, x1 = (desk ? .9 : .88) * W, cy = H * .5;
+  const counts = desk ? [3, 4, 5, 4, 2] : [3, 4, 3, 2];
+  const x0 = (desk ? .12 : .14) * W, x1 = (desk ? .88 : .86) * W, cy = H * .5;
   const layers = counts.map((n, li) => {
-    const x = lerp(x0, x1, li / (counts.length - 1)), span = H * (desk ? .78 : .8) * (.45 + .55 * n / Math.max(...counts));
-    return Array.from({ length: n }, (_, i) => ({ x: x + (R() - .5) * 46 * S + Math.sin(i * 1.7 + li) * 14 * S, y: cy + (n === 1 ? 0 : (i / (n - 1) - .5) * span) + (R() - .5) * 26 * S, hot: false }));
+    const x = lerp(x0, x1, li / (counts.length - 1)), span = H * .72 * (.42 + .58 * n / Math.max(...counts));
+    return Array.from({ length: n }, (_, i) => ({ x: x + (R() - .5) * 40 * S, y: cy + (n === 1 ? 0 : (i / (n - 1) - .5) * span) + (R() - .5) * 30 * S, hot: false }));
   });
-  // the traced circuit: one node per layer, never jumping far
-  let pick = (R() * counts[0]) | 0; const path = [];
-  layers.forEach((layer, li) => { if (li) { const prev = path[li - 1]; pick = layer.map((n, i) => [Math.abs(n.y - prev.y) + R() * 260 * S, i]).sort((a, b) => a[0] - b[0])[0][1]; } layer[pick].hot = true; path.push(layer[pick]); });
-  const line = (a, b, w, colour, alpha) => {
-    const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy), g = 9 * S;
-    pt.mark((a.x + b.x) / 2, (a.y + b.y) / 2, Math.atan2(dy, dx), len - 2 * g, w, colour, { wob: .03, bend: (R() - .5) * .22, dry: .05, rag: .05, taper: .1, trim: 0, fine: .9, alpha });
+  let pick = 1; const path = [];
+  layers.forEach((layer, li) => { if (li) { const prev = path[li - 1]; pick = layer.map((n, i) => [Math.abs(n.y - prev.y) + Math.abs(n.y - cy) * .6 + R() * 120 * S, i]).sort((a, b) => a[0] - b[0])[0][1]; } layer[pick].hot = true; path.push(layer[pick]); });
+  const thread = (a, b, w, colour, alpha) => {
+    const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy), g = 4 * S;
+    pt.mark((a.x + b.x) / 2, (a.y + b.y) / 2, Math.atan2(dy, dx), len - 2 * g, w, colour, { wob: .05, bend: (R() - .5) * .22, dry: .2, rag: .12, taper: .3, trim: 0, fine: 1.2, alpha });
   };
-  // threads in from the left and out to the right, fading
-  const fade = (n, dir) => { for (let j = 0; j < 2; j++) { const a = (R() - .5) * .7, l = (60 + R() * 70) * S; line(n, { x: n.x + dir * Math.cos(a) * l, y: n.y + Math.sin(a) * l }, 1.6 * S, '#7CCFC1', .28); } };
-  layers[0].forEach(n => fade(n, -1)); layers[layers.length - 1].forEach(n => fade(n, 1));
-  // every connection, weak ones fainter
-  for (let li = 0; li + 1 < layers.length; li++) for (const a of layers[li]) for (const b of layers[li + 1]) {
-    const wt = R(), far = Math.abs(a.y - b.y) / H; if (wt < .22 + far * .5) continue;
-    line(a, b, (1.3 + 1.7 * wt) * S, mix('#5DB5AC', '#B4EADC', wt), .2 + .42 * wt);
+  const onPath = (a, b) => a.hot && b.hot && path.indexOf(b) === path.indexOf(a) + 1;
+  // each node reaches its two nearest neighbours in the next layer
+  for (let li = 0; li + 1 < layers.length; li++) for (const a of layers[li]) {
+    const near = layers[li + 1].map(b => [Math.abs(a.y - b.y) + R() * 60 * S, b]).sort((p, q) => p[0] - q[0]).slice(0, 2);
+    for (const [, b] of near) if (!onPath(a, b)) thread(a, b, (2.2 + R() * 1.4) * S, mix('#5C9C9A', '#A3D6CB', R()), .38 + R() * .2);
   }
-  // the circuit, with a soft glow under it
+  // the traced path
   for (let i = 0; i + 1 < path.length; i++) {
     const a = path[i], b = path[i + 1];
-    cx.save(); cx.globalAlpha = .2; cx.strokeStyle = '#F6CF8E'; cx.lineWidth = 15 * S; cx.lineCap = 'round'; cx.filter = `blur(${7 * S}px)`; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); cx.restore();
-    line(a, b, 5 * S, mix('#F9DFA6', '#F2B981', R()), .95);
+    cx.save(); cx.globalAlpha = .1; cx.strokeStyle = '#F6CF8E'; cx.lineWidth = 12 * S; cx.lineCap = 'round'; cx.filter = `blur(${8 * S}px)`; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); cx.restore();
+    thread(a, b, 4.2 * S, mix('#F2D199', '#E7B27A', R()), .85);
   }
-  // nodes: a halo, then a dab of thick paint turned round on itself
+  // nodes: a small dab of thick paint, the path's ones warm
   for (const n of layers.flat()) {
-    const r = (n.hot ? 13 : 8 + R() * 3) * S, g = cx.createRadialGradient(n.x, n.y, 0, n.x, n.y, r * 3.6);
-    g.addColorStop(0, n.hot ? 'rgba(250,214,150,.55)' : 'rgba(150,232,214,.42)'); g.addColorStop(.45, n.hot ? 'rgba(246,196,130,.16)' : 'rgba(110,205,190,.13)'); g.addColorStop(1, 'rgba(110,205,190,0)');
-    cx.globalAlpha = 1; cx.fillStyle = g; cx.beginPath(); cx.arc(n.x, n.y, r * 3.6, 0, 7); cx.fill();
-    kit.blob(pt, n.x, n.y, r, r, (x, y) => { const d = Math.hypot(x - n.x, y - n.y) / r; return n.hot ? mix('#FFFBEA', '#F5C583', d * d) : mix('#F4FFF8', '#7FD6C5', d * d); },
-      [[6 * S, 20 * S, 3.4 * S], [3.4 * S, 12 * S, 2.4 * S, .8]], { lift: 30, jl: .03, jh: .03 });
+    const r = (n.hot ? 9 : 6 + R() * 2) * S, g = cx.createRadialGradient(n.x, n.y, 0, n.x, n.y, r * 2.6);
+    g.addColorStop(0, n.hot ? 'rgba(250,214,150,.3)' : 'rgba(150,220,206,.16)'); g.addColorStop(1, 'rgba(110,205,190,0)');
+    cx.globalAlpha = 1; cx.fillStyle = g; cx.beginPath(); cx.arc(n.x, n.y, r * 2.6, 0, 7); cx.fill();
+    kit.blob(pt, n.x, n.y, r, r, (x, y) => { const d = Math.hypot(x - n.x, y - n.y) / r; return n.hot ? mix('#FBEBC4', '#E4AE72', d * d) : mix('#CFE9E0', '#5FA79F', d * d); },
+      [[5 * S, 16 * S, 3 * S], [3 * S, 10 * S, 2.2 * S, .8]], { lift: 30, jl: .03, jh: .03 });
   }
   return pt.finish({ relief: .008, grain: 0 })[0];
 }
