@@ -1,0 +1,17 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" rx="96" fill="#17233F"/>
+  <g transform="translate(-10.24 44.1) scale(0.52)">
+    <defs><clipPath id="lh"><path d="M512 311 L552 340 L581 570 L444 570 L472 340Z"/></clipPath></defs>
+    <path d="M113 214 L488 242.5 L488 260.5 L113 289Z" fill="#68CCBC"/>
+    <path d="M911 214 L536 242.5 L536 260.5 L911 289Z" fill="#68CCBC"/>
+    <circle cx="512" cy="251.5" r="27.5" fill="#68CCBC"/>
+    <path d="M312 601 C450 575.7 574 575.7 712 601 C574 599.7 450 599.7 312 601Z" fill="#FFFFFF"/>
+    <path d="M512 311 L552 340 L581 570 L444 570 L472 340Z" fill="#FFFFFF"/>
+    <g clip-path="url(#lh)">
+      <rect x="100" y="359" width="824" height="19" fill="#17233F"/>
+      <path d="M100 564.2 L924 308.8 L924 288.8 L100 544.2Z" fill="#17233F"/>
+      <path d="M100 628.2 L924 372.8 L924 352.8 L100 608.2Z" fill="#17233F"/>
+      <path d="M100 694.7 L924 439.3 L924 419.3 L100 674.7Z" fill="#17233F"/>
+    </g>
+  </g>
+</svg>

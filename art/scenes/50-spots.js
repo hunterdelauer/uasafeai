@@ -7,7 +7,7 @@ const { Painter, rng, clamp, lerp, sstep, mix, ramp, fbm, cells, kit, PAPER } = 
 
 function start(seed, scale) {
   const S = scale, W = Math.round(760 * S), H = Math.round(520 * S), pt = new Painter(W, H, { seed, ground: PAPER, S }), R = rng(seed + 9), n = fbm(seed, 3);
-  const cover = (x, y) => { const dx = (x - W / 2) / (W / 2 - 16 * S), dy = (y - H / 2) / (H / 2 - 16 * S); return 1 - sstep(.84, .97, Math.pow(Math.pow(Math.abs(dx), 5) + Math.pow(Math.abs(dy), 5), .2) + (n(x / (80 * S), y / (80 * S)) - .5) * .2); };
+  const cover = (x, y) => { const dx = (x - W / 2) / (W / 2 - 44 * S), dy = (y - H / 2) / (H / 2 - 42 * S); return 1 - sstep(.76, .91, Math.pow(Math.pow(Math.abs(dx), 5) + Math.pow(Math.abs(dy), 5), .2) + (n(x / (80 * S), y / (80 * S)) - .5) * .18); };
   return { S, W, H, pt, R, cover, n1: fbm(seed + 1, 4), n2: fbm(seed + 2, 4) };
 }
 const skyRamp = ramp([[0, '#152150'], [.3, '#1F3F78'], [.52, '#2F6C8C'], [.7, '#69AAA0'], [.83, '#C9D7A6'], [.92, '#F6D898'], [1, '#F1AB7C']]);
@@ -17,7 +17,7 @@ function sky(k, hz, glowX, extra) {
   const colr = (x, y) => { const t = clamp(y / hz), c = mix(skyCool(t), skyRamp(t), clamp(g(x) * (.25 + .85 * t))); return extra ? extra(x, y, c) : c; };
   const flow = (x, y) => -.1 + (n2(x / (700 * S), y / (400 * S)) - .5) * .8;
   pt.layer({ mask: (x, y) => y < hz + 5 * S ? 1 : 0, color: colr, dir: flow, passes: [
-    { w: 50 * S, len: 220 * S, gap: 22 * S, cover, jl: .035, jh: .05, hk: .6, jl2: .04, jh2: .09, over: 14 * S },
+    { w: 50 * S, len: 220 * S, gap: 22 * S, cover, jl: .035, jh: .05, hk: .6, jl2: .04, jh2: .09, over: 4 * S },
     { w: 22 * S, len: 72 * S, gap: 10.5 * S, cover: (x, y) => .92 * cover(x, y), jl: .045, jh: .07, hk: .7, jl2: .05, jh2: .13, over: 6 * S, dir: (x, y) => flow(x, y) + (n1(x / (110 * S), y / (110 * S)) - .5) * 2.6 },
     { w: 10 * S, len: 38 * S, gap: 6 * S, cover: (x, y) => .55 * cover(x, y), jl: .05, jh: .08, hk: .8, jl2: .06, jh2: .14, over: 3 * S, dry: .1, dir: (x, y) => flow(x, y) + (n2(x / (70 * S) + 40, y / (70 * S)) - .5) * 3.4 },
   ] });
@@ -62,7 +62,7 @@ function tufts(k, x, y, hgt, n, flowers = .2) {
 }
 function boat(k, bx, by, s, seaCol) {
   const { pt, R } = k, lean = .05;
-  for (let i = 0; i < 9; i++) pt.mark(bx + (R() - .5) * 26 * s, by + (10 + i * 5.5 + R() * 4) * s, (R() - .5) * .1, (26 - i * 1.6 + R() * 10) * s, (2.6 + R() * 2) * s, mix(seaCol(bx, by + 30 * s), '#F1D9A8', .6 - i * .05), { dry: .2 });
+  for (let i = 0; i < 9; i++) { const ry = by + (10 + i * 5.5 + R() * 4) * s; if (ry > k.H - 18 * k.S) continue; pt.mark(bx + (R() - .5) * 26 * s, ry, (R() - .5) * .1, (26 - i * 1.6 + R() * 10) * s, (2.6 + R() * 2) * s, mix(seaCol(bx, by + 30 * s), '#F1D9A8', .6 - i * .05), { dry: .2 }); }
   for (let i = 0; i < 6; i++) pt.mark(bx - (34 + i * 13 + R() * 8) * s, by + (5 + R() * 5) * s, (R() - .5) * .08, (18 + R() * 16) * s, (1.6 + R()) * s, mix('#DCE9CF', '#9FD3C4', R()), { dry: .25 });
   for (const [pts, lit] of [[[[2, -5], [2, -52], [24, -5]], 1], [[[-2, -7], [-2, -44], [-19, -7]], .5]])
     kit.shape(pt, pts.map(([x, y]) => [bx + (x + y * lean) * s, by + y * s]), (x, y, v, q) => mix(mix('#D9CDBA', '#FBEFD0', lit), '#F6C592', q * .5 * lit), Math.PI / 2 + lean + .1, [[5 * s, 22 * s, 3.2 * s], [3 * s, 14 * s, 2.2 * s, .8], [1.8 * s, 9 * s, 1.6 * s, .5]]);
@@ -87,7 +87,7 @@ function meetings(scale) {
   kit.shape(pt, [[x0, yb], [x1, yb], [x1, yt], [x0, yt]], wallC, Math.PI / 2, [[16 * S, 60 * S, 8 * S], [8 * S, 36 * S, 4.6 * S, .9], [4 * S, 20 * S, 3 * S, .5]]);
   kit.shape(pt, [[x0 - 22 * S, yt + 4 * S], [x1 + 22 * S, yt + 4 * S], [x1 - 26 * S, .285 * H], [x0 + 26 * S, .285 * H]], (x, y, v, q) => mix(mix('#2B3A6E', '#18224A', sstep(x0, x1, x)), '#4A5C92', q * .35), -1.2, [[14 * S, 50 * S, 7 * S], [7 * S, 32 * S, 4.2 * S, .9], [3.6 * S, 18 * S, 2.8 * S, .5]]);
   kit.shape(pt, [[.70 * W, .30 * H], [.735 * W, .30 * H], [.735 * W, .20 * H], [.70 * W, .20 * H]], (x, y) => mix('#C9BDB0', '#8E96B4', sstep(.70 * W, .735 * W, x)), Math.PI / 2, [[7 * S, 22 * S, 4 * S]]);
-  for (let i = 0; i < 16; i++) { const t = i / 16; pt.mark(.718 * W + Math.sin(t * 5) * 16 * S + t * 40 * S, .19 * H - t * 86 * S, -.9 + Math.cos(t * 5) * .8, (20 + t * 22) * S, (5 + t * 7) * S, mix('#8FA3C4', '#C9D2DC', R()), { alpha: .5 - t * .35, dry: .3, bend: .5 }); }
+  for (let i = 0; i < 16; i++) { const t = i / 16, sy = .19 * H - t * 62 * S; if (sy < 30 * S) break; pt.mark(.718 * W + Math.sin(t * 5) * 16 * S + t * 40 * S, sy, -.9 + Math.cos(t * 5) * .8, (20 + t * 22) * S, (5 + t * 7) * S, mix('#8FA3C4', '#C9D2DC', R()), { alpha: .5 - t * .35, dry: .3, bend: .5 }); }
   const win = (cx) => { kit.shape(pt, [[cx - 26 * S, .52 * H], [cx + 26 * S, .52 * H], [cx + 26 * S, .62 * H], [cx - 26 * S, .62 * H]], (x, y, v, q) => mix('#FFD27E', '#FFF3C4', q), Math.PI / 2, [[7 * S, 20 * S, 4 * S], [4 * S, 12 * S, 2.8 * S, .8]], { lift: 16 });
     pt.mark(cx, .57 * H, Math.PI / 2, .1 * H, 2.4 * S, '#3A3550', { wob: 0, rag: 0, trim: 0 }); pt.mark(cx, .57 * H, 0, 52 * S, 2.4 * S, '#3A3550', { wob: 0, rag: 0, trim: 0 });
     for (const [a, b, c, d] of [[-28, .52, 28, .52], [-28, .62, 28, .62], [-28, .52, -28, .62], [28, .52, 28, .62]]) pt.mark(cx + (a + c) / 2 * S, (b + d) / 2 * H, Math.atan2((d - b) * H, (c - a) * S), Math.hypot((c - a) * S, (d - b) * H) + 4 * S, 3 * S, '#22305C', { wob: 0, rag: 0, trim: 0 }); };
@@ -105,7 +105,7 @@ function reading(scale) {
   const ld = (x, y) => Math.hypot(x - lx, y - ly);
   pt.layer({ color: (x, y, v, q) => { const d = ld(x, y); return mix(mix(mix('#0E183C', '#1B3A5E', n1(x / (300 * S), y / (220 * S))), '#B9794E', Math.exp(-((d / (230 * S)) ** 2)) * .55), '#FFE0A0', Math.exp(-((d / (90 * S)) ** 2)) * .7); },
     dir: (x, y) => Math.atan2(y - ly, x - lx) + Math.PI / 2 + (n2(x / (120 * S), y / (120 * S)) - .5) * 1.6, mask: (x, y) => y < ty + 4 * S ? 1 : 0, passes: [
-      { w: 46 * S, len: 180 * S, gap: 21 * S, cover, jl: .04, jh: .05, over: 10 * S }, { w: 20 * S, len: 70 * S, gap: 10 * S, cover: (x, y) => .9 * cover(x, y), jl: .05, jh: .07, jl2: .06, jh2: .12, over: 5 * S }, { w: 9 * S, len: 36 * S, gap: 6 * S, cover: (x, y) => .5 * cover(x, y), jl: .06, jh: .08, over: 3 * S, dry: .1 }] });
+      { w: 46 * S, len: 180 * S, gap: 21 * S, cover, jl: .04, jh: .05, over: 4 * S }, { w: 20 * S, len: 70 * S, gap: 10 * S, cover: (x, y) => .9 * cover(x, y), jl: .05, jh: .07, jl2: .06, jh2: .12, over: 3 * S }, { w: 9 * S, len: 36 * S, gap: 6 * S, cover: (x, y) => .5 * cover(x, y), jl: .06, jh: .08, over: 2 * S, dry: .1 }] });
   // table
   pt.layer({ mask: (x, y) => y >= ty ? 1 : 0, box: [0, ty, W, H], dir: (x, y) => (n1(x / (300 * S), y / (30 * S)) - .5) * .12,
     color: (x, y, v, q) => { const d = Math.hypot(x - lx, (y - ty) * 2.2) / (330 * S); return mix(mix('#2A2440', '#4A3A4C', n2(x / (260 * S), y / (14 * S))), mix('#C88E5E', '#EDB678', q), clamp(1 - d) ** 1.5 * .9); },

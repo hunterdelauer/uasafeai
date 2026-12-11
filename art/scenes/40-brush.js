@@ -14,8 +14,15 @@ function stroke(colour, colour2, seed, scale) {
 }
 function rule(colour, colour2, seed, scale) {
   const S = scale, W = Math.round(1500 * S), H = Math.round(26 * S), pt = new Painter(W, H, { seed, S }), R = rng(seed);
-  for (let x = 14 * S; x < W - 60 * S;) { const l = Math.min((420 + R() * 420) * S, W - 14 * S - x); pt.mark(x + l / 2, H / 2 + (R() - .5) * 2 * S, (R() - .5) * .004, l, (4 + R() * 2.4) * S, mix(colour, colour2, R()), { wob: 0, dry: .16, rag: .5, taper: .35, trim: .04, fine: 1.2 }); x += l * (.5 + R() * .2); }
-  return pt.finish({ relief: .006, grain: 0 })[0];
+  // Continuous core stroke first so there are never hollow splits down the middle, then overlapping
+  // hand-pulled strokes for natural brush thickness variation and tapered ends.
+  pt.mark(W / 2, H / 2, 0, W - 36 * S, 4.4 * S, mix(colour, colour2, .35), { wob: .002, dry: 0, rag: .35, taper: .3, trim: .03, fine: 1.2, alpha: .92 });
+  for (let x = 16 * S; x < W - 60 * S;) {
+    const l = Math.min((380 + R() * 400) * S, W - 16 * S - x);
+    pt.mark(x + l / 2, H / 2 + (R() - .5) * .9 * S, (R() - .5) * .0025, l, (4.4 + R() * 2) * S, mix(colour, colour2, R()), { wob: 0, dry: 0, rag: .45, taper: .35, trim: .04, fine: 1.2 });
+    x += l * (.45 + R() * .15);
+  }
+  return pt.finish({ relief: .005, grain: 0 })[0];
 }
 
 Scenes['brush'] = async ({ scale }) => [

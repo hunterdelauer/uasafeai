@@ -20,54 +20,83 @@ function panel(kind, scale) {
     { w: 30 * S, len: 100 * S, gap: 14 * S, cover: (x, y) => .92 * edge(x, y), jl: .045, jh: .07, hk: .7, jl2: .05, jh2: .13, dir: (x, y) => flow(x, y) + (n4(x / (150 * S), y / (150 * S)) - .5) * 2.6 },
     { w: 14 * S, len: 52 * S, gap: 7.5 * S, cover: (x, y) => .55 * edge(x, y), jl: .05, jh: .08, hk: .8, jl2: .06, jh2: .14, dry: .1, dir: (x, y) => flow(x, y) + (n1(x / (90 * S) + 40, y / (90 * S)) - .5) * 3.4 },
   ] });
-  for (let i = 0; i < (kind === 'desk' ? 150 : 110); i++) {
-    const x = R() * W, y = R() * H, b = R(); if (edge(x, y) < .98) continue;
-    pt.dot(x, y, (1 + b * b * 2.2) * S, mix(colr(x, y), b > .5 ? '#F4F6E4' : '#BFD9E6', .35 + b * .5), 22);
+  // Keep stars in the upper sky around the headline and network, fading out cleanly before the
+  // topic text columns below so stray dots do not land on letters.
+  const starLimit = kind === 'desk' ? .52 : .38;
+  for (let i = 0; i < (kind === 'desk' ? 120 : 80); i++) {
+    const x = R() * W, y = (R() ** 1.25) * H * starLimit, b = R(); if (edge(x, y) < .98) continue;
+    const fade = 1 - sstep(starLimit * .72, starLimit, y / H);
+    if (fade < .08) continue;
+    pt.dot(x, y, (1 + b * b * 2.2) * S, mix(colr(x, y), b > .5 ? '#F4F6E4' : '#BFD9E6', (.35 + b * .5) * fade), 22);
   }
   return pt.finish({ relief: .0085 })[0];
 }
 
-// The network, on clear ground. Kept sparse and quiet: a few layers, each node wired only to its
+// The network, on clear ground. Kept sparse and quiet: a few layers, each node wired to its
 // nearest neighbours in the next one, threads laid down as thin dry brush strokes rather than
-// ruled lines, and one path picked out in warm paint.
-function network(kind, scale) {
+// ruled lines. Emits the dim base network plus 4 transparent warm-lit circuit overlays (one per
+// topic card) so hovering or focusing a topic traces a different path through the same nodes.
+function networkSet(kind, scale) {
   const desk = kind === 'desk', W = Math.round((desk ? 1320 : 760) * scale), H = Math.round((desk ? 592 : 590) * scale), S = scale * (desk ? .846 : .76);
-  const pt = new Painter(W, H, { seed: 61, S }), R = rng(desk ? 404 : 505), cx = pt.cx[0];
+  const R = rng(desk ? 404 : 505);
   const counts = desk ? [3, 4, 5, 4, 2] : [3, 4, 3, 2];
   const x0 = (desk ? .12 : .14) * W, x1 = (desk ? .88 : .86) * W, cy = H * .5;
   const layers = counts.map((n, li) => {
     const x = lerp(x0, x1, li / (counts.length - 1)), span = H * .66 * (.5 + .5 * n / Math.max(...counts));
-    return Array.from({ length: n }, (_, i) => ({ x: x + (R() - .5) * 40 * S, y: cy + (n === 1 ? 0 : (i / (n - 1) - .5) * span) + (R() - .5) * 30 * S, hot: false }));
+    return Array.from({ length: n }, (_, i) => ({ x: x + (R() - .5) * 40 * S, y: cy + (n === 1 ? 0 : (i / (n - 1) - .5) * span) + (R() - .5) * 30 * S }));
   });
-  let pick = (R() * counts[0]) | 0; const path = [];
-  layers.forEach((layer, li) => { if (li) { const prev = path[li - 1]; pick = layer.map((n, i) => [Math.abs(n.y - prev.y) + R() * 200 * S, i]).sort((a, b) => a[0] - b[0])[0][1]; } layer[pick].hot = true; path.push(layer[pick]); });
-  const thread = (a, b, w, colour, alpha) => {
+  const routes = desk
+    ? [[0, 0, 1, 0, 0], [1, 1, 2, 1, 0], [2, 2, 3, 2, 1], [0, 1, 2, 3, 1]]
+    : [[0, 0, 0, 0], [1, 1, 1, 0], [2, 2, 1, 1], [1, 2, 2, 1]];
+  const paths = routes.map(r => r.map((idx, li) => layers[li][idx]));
+
+  const drawThread = (pt, r, a, b, w, colour, alpha) => {
     const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy), g = 12 * S;
-    pt.mark((a.x + b.x) / 2, (a.y + b.y) / 2, Math.atan2(dy, dx), len - 2 * g, w, colour, { wob: .08, bend: (R() - .5) * .3, dry: .35, rag: .6, taper: .45, trim: .1, fine: 1.4, alpha });
+    pt.mark((a.x + b.x) / 2, (a.y + b.y) / 2, Math.atan2(dy, dx), len - 2 * g, w, colour, { wob: .08, bend: (r() - .5) * .3, dry: .35, rag: .6, taper: .45, trim: .1, fine: 1.4, alpha });
   };
-  const onPath = (a, b) => a.hot && b.hot && path.indexOf(b) === path.indexOf(a) + 1;
-  // each node reaches its two nearest neighbours in the next layer
-  for (let li = 0; li + 1 < layers.length; li++) for (const a of layers[li]) {
-    const near = layers[li + 1].map(b => [Math.abs(a.y - b.y), b]).sort((p, q) => p[0] - q[0]).slice(0, 2);
-    for (const [, b] of near) if (!onPath(a, b)) thread(a, b, (2 + R() * 1.4) * S, mix('#4E8F92', '#8FC7BE', R()), .32 + R() * .18);
-  }
-  // the traced path
-  for (let i = 0; i + 1 < path.length; i++) {
-    const a = path[i], b = path[i + 1];
-    cx.save(); cx.globalAlpha = .1; cx.strokeStyle = '#F6CF8E'; cx.lineWidth = 12 * S; cx.lineCap = 'round'; cx.filter = `blur(${8 * S}px)`; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); cx.restore();
-    thread(a, b, 4.2 * S, mix('#F2D199', '#E7B27A', R()), .85);
-  }
-  // nodes: a small dab of thick paint, the path's ones warm
+
+  // Base dim teal network (all nearest-neighbour edges + every circuit edge, deduped)
+  const basePt = new Painter(W, H, { seed: 61, S }), bx = basePt.cx[0], seen = new Set();
+  const addBaseEdge = (li, ai, bi) => {
+    const key = `${li}:${ai}-${bi}`; if (seen.has(key)) return; seen.add(key);
+    drawThread(basePt, R, layers[li][ai], layers[li + 1][bi], (2 + R() * 1.4) * S, mix('#4E8F92', '#8FC7BE', R()), .34 + R() * .18);
+  };
+  for (let li = 0; li + 1 < layers.length; li++) layers[li].forEach((a, ai) => {
+    const near = layers[li + 1].map((b, bi) => [Math.abs(a.y - b.y), bi]).sort((p, q) => p[0] - q[0]).slice(0, 2);
+    for (const [, bi] of near) addBaseEdge(li, ai, bi);
+  });
+  for (const r of routes) for (let li = 0; li + 1 < r.length; li++) addBaseEdge(li, r[li], r[li + 1]);
   for (const n of layers.flat()) {
-    const r = (n.hot ? 9 : 6 + R() * 2) * S, g = cx.createRadialGradient(n.x, n.y, 0, n.x, n.y, r * 2.6);
-    g.addColorStop(0, n.hot ? 'rgba(250,214,150,.3)' : 'rgba(150,220,206,.16)'); g.addColorStop(1, 'rgba(110,205,190,0)');
-    cx.globalAlpha = 1; cx.fillStyle = g; cx.beginPath(); cx.arc(n.x, n.y, r * 2.6, 0, 7); cx.fill();
-    kit.blob(pt, n.x, n.y, r, r, (x, y) => { const d = Math.hypot(x - n.x, y - n.y) / r; return n.hot ? mix('#FBEBC4', '#E4AE72', d * d) : mix('#CFE9E0', '#5FA79F', d * d); },
+    const r = (6 + R() * 2) * S, g = bx.createRadialGradient(n.x, n.y, 0, n.x, n.y, r * 2.6);
+    g.addColorStop(0, 'rgba(150,220,206,.18)'); g.addColorStop(1, 'rgba(110,205,190,0)');
+    bx.globalAlpha = 1; bx.fillStyle = g; bx.beginPath(); bx.arc(n.x, n.y, r * 2.6, 0, 7); bx.fill();
+    kit.blob(basePt, n.x, n.y, r, r, (x, y) => { const d = Math.hypot(x - n.x, y - n.y) / r; return mix('#CFE9E0', '#5FA79F', d * d); },
       [[5 * S, 16 * S, 3 * S], [3 * S, 10 * S, 2.2 * S, .8]], { lift: 30, jl: .03, jh: .03 });
   }
-  return pt.finish({ relief: .008, grain: 0 })[0];
+  const outs = [{ file: `network-${kind}.webp`, canvas: basePt.finish({ relief: .008, grain: 0 })[0], q: .72 }];
+
+  // 4 warm-lit circuit overlays on transparent ground
+  paths.forEach((path, pi) => {
+    const pt = new Painter(W, H, { seed: 71 + pi * 7, S }), cx = pt.cx[0], r = rng((desk ? 810 : 910) + pi * 31);
+    for (let i = 0; i + 1 < path.length; i++) {
+      const a = path[i], b = path[i + 1];
+      cx.save(); cx.globalAlpha = .13; cx.strokeStyle = '#F6CF8E'; cx.lineWidth = 13 * S; cx.lineCap = 'round'; cx.filter = `blur(${8 * S}px)`; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); cx.restore();
+      drawThread(pt, r, a, b, 4.3 * S, mix('#F4D59E', '#E7B27A', r()), .88);
+    }
+    for (const n of path) {
+      const rad = 9.5 * S, g = cx.createRadialGradient(n.x, n.y, 0, n.x, n.y, rad * 2.8);
+      g.addColorStop(0, 'rgba(250,214,150,.36)'); g.addColorStop(1, 'rgba(250,214,150,0)');
+      cx.globalAlpha = 1; cx.fillStyle = g; cx.beginPath(); cx.arc(n.x, n.y, rad * 2.8, 0, 7); cx.fill();
+      kit.blob(pt, n.x, n.y, rad, rad, (x, y) => { const d = Math.hypot(x - n.x, y - n.y) / rad; return mix('#FBEBC4', '#E4AE72', d * d); },
+        [[5 * S, 16 * S, 3 * S], [3 * S, 10 * S, 2.2 * S, .8]], { lift: 32, jl: .03, jh: .03 });
+    }
+    outs.push({ file: `network-${kind}-${pi}.webp`, canvas: pt.finish({ relief: .008, grain: 0 })[0], q: .74 });
+  });
+  return outs;
 }
 
-Scenes['night-desk'] = async ({ scale }) => [{ file: 'night-desk.webp', canvas: panel('desk', scale), q: .74 }, { file: 'network-desk.webp', canvas: network('desk', scale), q: .72 }];
-Scenes['night-phone'] = async ({ scale }) => [{ file: 'night-phone.webp', canvas: panel('phone', scale), q: .74 }, { file: 'network-phone.webp', canvas: network('phone', scale), q: .72 }];
+Scenes['night-desk'] = async ({ scale }) => [{ file: 'night-desk.webp', canvas: panel('desk', scale), q: .74 }, ...networkSet('desk', scale)];
+Scenes['night-phone'] = async ({ scale }) => [{ file: 'night-phone.webp', canvas: panel('phone', scale), q: .74 }, ...networkSet('phone', scale)];
+Scenes['net-desk'] = async ({ scale }) => networkSet('desk', scale);
+Scenes['net-phone'] = async ({ scale }) => networkSet('phone', scale);
 })();

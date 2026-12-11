@@ -5,12 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SAFEAI — University of Arizona</title>
 <meta name="description" content="SAFEAI is a student club at the University of Arizona for those who want to understand AI safety and help work on it.">
-<link rel="icon" type="image/svg+xml" href="lighthouse.svg">
-<link rel="preload" as="image" href="art/hero-desk-dusk.webp" media="(min-aspect-ratio: 3/4)" fetchpriority="high">
+<meta name="theme-color" content="#131E4B">
+<link rel="canonical" href="https://www.uasafeai.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SAFEAI — University of Arizona">
+<meta property="og:title" content="SAFEAI — University of Arizona">
+<meta property="og:description" content="A student club at the University of Arizona for those who want to understand AI safety and help work on it. General meetings Fridays at 5 PM in ECON 307.">
+<meta property="og:url" content="https://www.uasafeai.com/">
+<meta property="og:image" content="https://www.uasafeai.com/art/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A painting of a striped lighthouse on a headland at dusk, its lamp lit, with small boats out on the sea.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SAFEAI — University of Arizona">
+<meta name="twitter:description" content="A student club at the University of Arizona for those who want to understand AI safety and help work on it. General meetings Fridays at 5 PM in ECON 307.">
+<meta name="twitter:image" content="https://www.uasafeai.com/art/og.jpg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preload" as="image" href="art/hero-desk-dusk.webp" media="(min-aspect-ratio: 751/1000)" fetchpriority="high">
 <link rel="preload" as="image" href="art/hero-phone-dusk.webp" media="(max-aspect-ratio: 3/4)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Young+Serif&display=swap" rel="stylesheet">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 <style>
 /* Every picture on this page is painted by code in /art (see README.md): no photographs, no
    image generators. --paper is the ground all of them are painted on, so it must match
@@ -24,17 +42,21 @@
 }
 *{box-sizing:border-box}
 html{overflow-x:clip;scroll-padding-top:84px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--paper);color:var(--ink-soft);font:400 1.125rem/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1.5px}
 a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:4px;border-radius:2px}
 h1,h2,h3{font-family:var(--display);font-weight:400;color:var(--ink);margin:0}
-.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:30;background:var(--cream);color:var(--ink);padding:8px 12px}
+.skip{position:fixed;left:-999px;top:16px}.skip:focus{left:16px;z-index:30;background:var(--cream);color:var(--ink);padding:10px 16px;font-weight:700;text-decoration:none;border-radius:4px;box-shadow:0 4px 16px rgba(10,16,44,.25)}
 
 /* ---------- header ---------- */
 .top{position:fixed;inset:0 0 auto;height:68px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding-inline:var(--gut);color:var(--cream);transition:background-color .25s,color .25s,box-shadow .25s}
-.top.solid{background:var(--paper);color:var(--ink);box-shadow:0 1px 0 rgba(23,35,63,.14)}
+  padding-inline:var(--gut);color:var(--cream);transition:background-color .16s ease-out,color .16s ease-out}
+.top::after{content:"";position:absolute;inset:auto 0 -4px;height:8px;pointer-events:none;
+  background:url(art/rule-navy.webp) center/100% 100% no-repeat;opacity:0;transition:opacity .18s ease-out}
+.top.solid{background:var(--paper);color:var(--ink)}
+.top.solid::after{opacity:.24}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;min-height:44px}
 .brand svg{width:62px;height:auto;flex-shrink:0}
 .mark .beacon{fill:var(--beam);transform-box:fill-box;transform-origin:center}
@@ -46,22 +68,28 @@ h1,h2,h3{font-family:var(--display);font-weight:400;color:var(--ink);margin:0}
 }
 .wordmark{font:700 1.3rem/1 Arial,Helvetica,sans-serif;letter-spacing:.04em;white-space:nowrap}
 .wordmark b{color:var(--ai)}
-.top.solid .wordmark b,footer .wordmark b{color:#25907F}
+.top.solid .wordmark b,footer .wordmark b{color:#1E7D6E}
 .top nav{display:flex;align-items:center;gap:clamp(16px,2.6vw,36px);font-weight:600}
 .top nav a{text-decoration:none}
+.top nav a:not(.pill){position:relative;padding:6px 0;transition:color .15s}
 .top nav a:not(.pill):hover{text-decoration:underline}
+.top.solid nav a[aria-current="location"]{color:var(--teal-deep)}
 .pill,.btn,.link-row em{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;font-weight:700;
   background:center/100% 100% no-repeat;transition:transform .15s}
 .pill{min-height:48px;padding:0 26px;margin-right:-10px;color:var(--ink);background-image:url(art/stroke-teal.webp)}
 .pill:hover,.btn:hover,.link-row:hover em{transform:translateY(-2px) rotate(-.6deg)}
+.pill:active,.btn:active,.link-row:active em{transform:translateY(0) scale(.985)}
 
 /* ---------- hero: one painting, pinned while dusk turns to night ---------- */
-.hero{position:relative;height:210vh}
-.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#16224A;isolation:isolate}
-.scene{--ar:1.6;--lamp:.2533;--lx:.805;--bw:.5727;--lmin:118px;
-  --w:max(100vw,calc(100svh * var(--ar)));--ih:calc(var(--w) / var(--ar));
+.hero{position:relative;height:190vh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--paper);isolation:isolate}
+.scene{--ar:1.6;--lamp:.2533;--lx:.805;--bw:.5727;--lmin:118px;--edge:.106;--reveal:0;
+  --w:max(100vw,calc(100svh * var(--ar) / (1 - var(--edge))));--ih:calc(var(--w) / var(--ar));
+  --rest:min(calc(var(--ih) * var(--edge) * -1),calc(100svh - var(--ih) + var(--ih) * var(--lamp) - var(--lmin)));
+  --lift:var(--rest);
   position:absolute;right:0;width:var(--w);height:var(--ih);
-  bottom:min(0px,calc(100svh - var(--ih) + var(--ih) * var(--lamp) - var(--lmin)))}
+  bottom:var(--rest);
+  transform:translate3d(0,calc(var(--lift) * var(--reveal)),0);will-change:transform}
 .scene img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .scene .night{opacity:0;will-change:opacity}
 .beams,.bloom{position:absolute;left:calc(var(--lx) * 100%);top:calc(var(--lamp) * 100%);pointer-events:none;mix-blend-mode:screen}
@@ -89,11 +117,13 @@ h1,h2,h3{font-family:var(--display);font-weight:400;color:var(--ink);margin:0}
 .hero-text::before{content:"";position:absolute;inset:-14% -22% -26% -30%;z-index:-1;pointer-events:none;
   background:radial-gradient(closest-side,rgba(12,20,54,.5),rgba(12,20,54,.3) 55%,rgba(12,20,54,0))}
 .hero-text h1{color:var(--cream);font-size:clamp(2.9rem,5.6vw,5.9rem);line-height:1;letter-spacing:-.012em}
-.intro{margin:clamp(18px,2.6svh,30px) 0 0;max-width:33rem;font-size:clamp(1.06rem,1.35vw,1.32rem);font-weight:500;line-height:1.5;color:#F4F5EE;text-wrap:pretty}
+.intro{margin:clamp(18px,2.6svh,30px) 0 0;max-width:34em;font-size:clamp(1.06rem,1.35vw,1.32rem);font-weight:500;line-height:1.5;color:#F4F5EE;text-wrap:pretty}
 .hero-next{display:inline-block;margin-top:clamp(18px,3svh,34px);font-weight:600;font-size:clamp(1.15rem,1.7vw,1.6rem);line-height:1.35;color:var(--cream);text-decoration:none}
-.hero-next b{font-weight:800;color:#C9F6E6;padding-bottom:.16em;background:url(art/rule-cream.webp) left bottom/100% .3em no-repeat}
+.hero-next b{font-weight:800;color:#C9F6E6;padding-bottom:.16em;background:url(art/rule-cream.webp) left bottom/100% .3em no-repeat;transition:color .15s}
 .hero-next .nw{white-space:nowrap}
+.hero-next::after{content:"\2193";display:inline-block;margin-left:.32em;color:#C9F6E6;opacity:.82;transition:transform .18s ease,opacity .18s ease}
 .hero-next:hover b{color:#fff}
+.hero-next:hover::after{transform:translateY(3px);opacity:1}
 
 /* ---------- what we do: on the bare ground ---------- */
 .do{padding:clamp(52px,6.4vw,104px) var(--gut) clamp(60px,7vw,112px)}
@@ -104,37 +134,82 @@ h1,h2,h3{font-family:var(--display);font-weight:400;color:var(--ink);margin:0}
 .act .spot{display:block;width:calc(100% + 16px);max-width:none;height:auto;margin:0 -8px 8px}
 .act h3{font-size:clamp(1.55rem,2.1vw,2.1rem);line-height:1.1}
 .act .key{margin:0;font-weight:700;font-size:clamp(1.15rem,1.45vw,1.4rem);line-height:1.3;color:var(--ink)}
+.room-link{text-decoration:underline;text-decoration-color:rgba(23,35,63,.35);text-underline-offset:.18em;transition:color .15s,text-decoration-color .15s}
+.room-link:hover{color:var(--teal-deep);text-decoration-color:var(--teal-deep)}
 .act p{margin:0;max-width:36ch;text-wrap:pretty;font-size:clamp(1.06rem,1.25vw,1.2rem);line-height:1.5}
-.act-foot{margin-top:auto;padding-top:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.act-actions{margin-top:auto;padding-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;width:100%}
+.act-meta{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;padding-top:4px}
+@media (min-width:981px){
+  .acts{grid-template-rows:repeat(6,auto);row-gap:10px}
+  .act{display:grid;grid-row:span 6;grid-template-rows:subgrid;align-content:start;justify-items:start}
+  .act-actions{margin-top:0;align-self:start}
+}
+.sched{width:100%}
+.sched summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:.96rem;font-weight:700;color:var(--ink-soft);
+  padding:4px 0;transition:color .15s}
+.sched summary::-webkit-details-marker{display:none}
+.sched summary::before{content:"\25B8";display:inline-block;font-size:.82em;color:var(--teal-deep);transition:transform .18s ease}
+.sched[open] summary::before{transform:rotate(90deg)}
+.sched summary:hover{color:var(--teal-deep)}
+.sched-list{margin:8px 0 4px;padding:10px 14px;list-style:none;max-height:210px;overflow-y:auto;border-radius:4px;
+  background:rgba(23,35,63,.048);font-size:.94rem;line-height:1.5;color:var(--ink)}
+.sched-list li{display:flex;flex-wrap:wrap;gap:2px 8px;padding:3px 0}
+.sched-list li + li{border-top:1px solid rgba(23,35,63,.08)}
+.sched-list b{font-weight:700;white-space:nowrap}
+.sched-list span{color:var(--ink-soft)}
+.sched-list .skip-wk{color:var(--ink-soft);font-style:italic;opacity:.78}
 .next-line{margin:0;font-weight:700;font-size:clamp(1.02rem,1.2vw,1.14rem);color:var(--teal-deep)}
 .next-line span{display:block;font-weight:400;color:var(--ink-soft)}
-button.btn{font:inherit;font-weight:700;border:0;cursor:pointer}
-.btn{min-height:60px;padding:0 34px;margin-left:-12px;font-size:1.05rem;color:var(--cream);background-image:url(art/stroke-navy.webp)}
+.btn{min-height:60px;min-width:8.5em;padding:0 34px;margin-left:-12px;font-size:1.05rem;color:var(--cream);background-image:url(art/stroke-navy.webp)}
 
 /* ---------- topics: a panel of night sky with a network hung in it ---------- */
-.topics{position:relative;padding:clamp(84px,9.4vw,150px) var(--gut) clamp(92px,10.2vw,164px);color:var(--cream);
+.topics{position:relative;padding:clamp(108px,11vw,176px) var(--gut) clamp(114px,11.8vw,188px);color:var(--cream);
   background:url(art/night-desk.webp) center/100% 100% no-repeat}
 .topics .wrap{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(16px,2vw,32px);align-items:center}
 .topics h2{grid-column:1/5;color:var(--cream)}
-.topics .netpic{grid-column:5/13;margin-block:-2% -1%}
+.topics .netstage{grid-column:5/13;margin-block:-2% -1%;position:relative}
+.topics .netpic{display:block}
 .topics .netimg{width:100%;height:auto;display:block}
+.topics .net-path{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.topics .net-path.on{opacity:1}
 .tcells{grid-column:1/13;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(22px,2.8vw,44px);margin-top:clamp(10px,1.6vw,26px)}
-.tcell{display:flex;flex-direction:column;gap:10px;padding-top:24px;background:url(art/rule-cream.webp) left top/100% 11px no-repeat}
-.tcell h3{color:#fff;font-size:clamp(1.4rem,1.8vw,1.85rem);line-height:1.12;text-wrap:balance}
-.tcell p{margin:0;font-size:clamp(1.06rem,1.25vw,1.2rem);line-height:1.5;color:rgba(240,243,236,.86);text-wrap:pretty}
+.tcell{position:relative;display:flex;flex-direction:column;gap:10px;padding-top:24px;cursor:pointer;border-radius:4px}
+.tcell::before{content:"";position:absolute;left:0;right:0;top:0;height:11px;background:url(art/rule-cream.webp) left top/100% 100% no-repeat;
+  opacity:.72;transition:opacity .25s ease,clip-path .65s cubic-bezier(.22,1,.36,1)}
+.tcell:focus-visible{outline:3px solid var(--teal);outline-offset:8px}
+.tcell h3{color:#fff;font-size:clamp(1.4rem,1.8vw,1.85rem);line-height:1.12;text-wrap:balance;transition:color .25s ease}
+.tcell p{margin:0;font-size:clamp(1.06rem,1.25vw,1.2rem);line-height:1.5;color:rgba(240,243,236,.86);text-wrap:pretty;transition:color .25s ease}
+.tcell.active::before,.tcell:hover::before{opacity:1}
+.tcell.active h3,.tcell:hover h3{color:#FBEBC4}
+.tcell.active p,.tcell:hover p{color:rgba(248,250,244,.95)}
 
 /* ---------- join: the words and links first, then the next morning as the page's last picture ---------- */
 .join{padding-top:clamp(56px,6.4vw,104px)}
-.join-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,72px);align-items:start;padding:0 var(--gut)}
+.join-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,72px);align-items:center;padding:0 var(--gut)}
 .join h2{font-size:clamp(2rem,3.7vw,3.9rem);line-height:1.04;letter-spacing:-.012em;text-wrap:balance}
 .join h2 span{display:block}
 .links{display:grid}
-.dawn{position:relative;margin:clamp(36px,4.4vw,72px) 0 0}
+.dawn{position:relative;margin:clamp(36px,4.4vw,72px) 0 0;--rise:0;overflow:hidden}
 .dawn img{display:block;width:100%;height:auto}
-.link-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 28px;padding:30px 0 26px;color:var(--ink);text-decoration:none;
-  background:url(art/rule-navy.webp) left top/100% 13px no-repeat}
-.link-row:first-child{background:none;padding-top:0}
-.link-row strong{font:400 clamp(1.5rem,2.4vw,2.35rem)/1.1 var(--display)}
+.dawn-glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+  opacity:calc(.12 + .88 * var(--rise));
+  background:radial-gradient(36% 42% at 65.5% 58%,rgba(255,240,188,.52),rgba(252,202,128,.22) 48%,rgba(252,202,128,0) 78%),
+             radial-gradient(28% 24% at 65% 78%,rgba(255,232,166,.26),rgba(255,232,166,0) 72%)}
+.link-row{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 28px;padding:24px 0 22px;color:var(--ink);text-decoration:none}
+.link-row::before{content:"";position:absolute;left:0;right:0;top:0;height:13px;background:url(art/rule-navy.webp) left top/100% 100% no-repeat;
+  transition:clip-path .65s cubic-bezier(.22,1,.36,1)}
+.link-row:first-child{padding-top:0}
+.link-row:first-child::before{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .js .tcell::before,.js .link-row::before{clip-path:inset(0 100% 0 0)}
+  .js .seen .tcell::before,.js .seen .link-row::before{clip-path:inset(0 0 0 0)}
+  .js .tcell:nth-child(2)::before{transition-delay:.08s}
+  .js .tcell:nth-child(3)::before{transition-delay:.16s}
+  .js .tcell:nth-child(4)::before{transition-delay:.24s}
+  .js .link-row:nth-child(3)::before{transition-delay:.1s}
+}
+.link-row strong{font:400 clamp(1.5rem,2.4vw,2.35rem)/1.1 var(--display);transition:color .15s}
+.link-row:hover strong{color:var(--teal-deep)}
 .link-row span{grid-column:1;font-size:clamp(1.06rem,1.3vw,1.24rem);line-height:1.45;color:var(--ink-soft)}
 .link-row em{grid-column:2;grid-row:1/3;font-style:normal;font-size:clamp(1.05rem,1.3vw,1.25rem);min-height:60px;min-width:8.4em;padding:0 30px;color:var(--cream);background-image:url(art/stroke-navy.webp)}
 
@@ -154,7 +229,7 @@ footer .brand .wordmark{font-size:1.5rem}
   .act .spot{width:min(100% + 16px,520px)}
   .act p{max-width:52ch}
   .topics .wrap{display:block}
-  .topics .netpic{display:block;margin:8px 0 4px}
+  .topics .netstage{display:block;margin:8px 0 4px}
   .join-in{grid-template-columns:1fr;gap:22px}
   .tcells{grid-template-columns:repeat(2,1fr)}
 }
@@ -162,16 +237,19 @@ footer .brand .wordmark{font-size:1.5rem}
   .top{height:60px}
   .brand svg{width:46px}
   .wordmark{font-size:1.15rem}
-  .top nav a:not(.pill){display:none}
+  .top nav{gap:16px}
+  .top nav a:not(.pill):not(.mob-keep){display:none}
   .pill{min-height:44px;padding:0 20px}
   .hero-text{top:74px;right:var(--gut);width:auto}
   .hero-text h1{font-size:clamp(2.2rem,10.2vw,3.3rem)}
   .intro{font-size:1.02rem;margin-top:14px}
   .hero-next{font-size:1.12rem;margin-top:14px}
   .act .btn{align-self:stretch;margin-inline:-8px}
-  .act-foot{align-self:stretch}
-  .topics{background-image:url(art/night-phone.webp);padding-block:76px 84px}
+  .act-actions{flex-direction:column;align-items:stretch;gap:4px}
+  .topics{background-image:url(art/night-phone.webp);padding-block:96px 104px}
   .tcells{grid-template-columns:1fr;gap:26px}
+  .dawn-glow{background:radial-gradient(50% 34% at 60% 54%,rgba(255,240,188,.5),rgba(252,202,128,.22) 48%,rgba(252,202,128,0) 78%),
+             radial-gradient(40% 24% at 60% 72%,rgba(255,232,166,.26),rgba(255,232,166,0) 72%)}
   .join h2{font-size:clamp(1.9rem,8.6vw,2.7rem)}
   .join h2 span{display:inline}
   .link-row{grid-template-columns:1fr;padding:28px 0 22px}
@@ -183,20 +261,21 @@ footer .brand .wordmark{font-size:1.5rem}
 /* tall, narrow windows get the upright painting */
 @media (max-aspect-ratio:3/4){
   .stage::after{background:linear-gradient(rgba(9,15,42,.5) 0,rgba(9,15,42,.4) 40%,rgba(9,15,42,0) 70%);-webkit-mask:none;mask:none}
-  .scene{--ar:.4616;--lamp:.5489;--lx:.5;--bw:1.378;--lmin:23.4rem;right:auto;left:50%;margin-left:calc(var(--w) / -2)}
+  .scene{--ar:.4616;--lamp:.5489;--lx:.5;--bw:1.378;--lmin:23.4rem;--edge:.098;--lift:max(var(--rest),calc(var(--ih) * var(--edge) * -1));right:auto;left:50%;margin-left:calc(var(--w) / -2)}
   .lamp-btn{left:calc(var(--lx) * 100% - 9%);width:18%;height:27%}
   .hero-text{width:auto;right:var(--gut)}
 }
 @media (max-aspect-ratio:3/4) and (min-width:761px){
-  .scene{--lmin:33rem}
+  .scene{--lmin:34rem}
+  .hero-text{top:clamp(84px,9svh,110px)}
   .hero-text h1{font-size:clamp(3.4rem,8.4vw,5rem)}
-  .intro{max-width:36rem;font-size:1.3rem}
+  .intro{max-width:34em;font-size:1.3rem}
   .hero-next{font-size:1.45rem}
 }
 @media (max-height:480px) and (min-width:600px){
   .hero-text{top:62px}
   .hero-text h1{font-size:2.1rem}
-  .intro{font-size:.95rem;margin-top:8px;max-width:27rem}
+  .intro{font-size:.95rem;margin-top:8px;max-width:34em}
   .hero-next{font-size:1rem;margin-top:8px}
 }
 @media (max-width:760px) and (max-height:700px){
@@ -209,6 +288,10 @@ footer .brand .wordmark{font-size:1.5rem}
 @media (prefers-reduced-motion:reduce){
   .hero{height:auto}
   .stage{position:relative}
+  .scene{--edge:0;transform:none}
+  .dawn{--rise:1}
+  .topics .net-path{transition:none}
+  .lamp-btn{display:none}
 }
 </style>
 <noscript><style>.hero{height:auto}.stage{position:relative}</style></noscript>
@@ -220,15 +303,15 @@ footer .brand .wordmark{font-size:1.5rem}
     <svg class="mark" viewBox="100 205 824 405" aria-hidden="true"><defs><mask id="lh-a"><path d="M512 311 L552 340 L581 570 L444 570 L472 340Z" fill="#fff"/><g fill="#000"><rect x="100" y="359" width="824" height="19"/><path d="M100 564.2 L924 308.8 L924 288.8 L100 544.2Z"/><path d="M100 628.2 L924 372.8 L924 352.8 L100 608.2Z"/><path d="M100 694.7 L924 439.3 L924 419.3 L100 674.7Z"/></g></mask></defs><g class="beacon"><path d="M113 214 L488 242.5 L488 260.5 L113 289Z"/><path d="M911 214 L536 242.5 L536 260.5 L911 289Z"/><circle cx="512" cy="251.5" r="27.5"/></g><path class="tower" d="M312 601 C450 575.7 574 575.7 712 601 C574 599.7 450 599.7 312 601Z"/><rect class="tower" x="440" y="305" width="145" height="270" mask="url(#lh-a)"/></svg>
     <span class="wordmark">SAFE<b>AI</b></span>
   </a>
-  <nav aria-label="Main"><a href="#do">What we do</a><a href="#topics">Topics</a><a href="#join">Links</a><a class="pill" href="https://docs.google.com/forms/d/e/1FAIpQLScEQC5fjY1pLoIiHe7oEglVHq4ocKCPFOKRB8WHU27Vs_CKjw/viewform">Join</a></nav>
+  <nav aria-label="Main"><a href="#do">What we do</a><a href="#topics">Topics</a><a class="mob-keep" href="#join">Links</a><a class="pill" data-track="join_header" href="https://docs.google.com/forms/d/e/1FAIpQLScEQC5fjY1pLoIiHe7oEglVHq4ocKCPFOKRB8WHU27Vs_CKjw/viewform">Join</a></nav>
 </header>
 
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
   <div class="stage">
     <div class="scene">
-      <picture><source media="(max-aspect-ratio:3/4)" srcset="art/hero-phone-dusk.webp"><img class="dusk" src="art/hero-desk-dusk.webp" width="2200" height="1375" alt="A painting of a striped lighthouse on a headland at dusk, its lamp just lit, with small boats out on the sea." fetchpriority="high"></picture>
-      <picture><source media="(max-aspect-ratio:3/4)" srcset="art/hero-phone-night.webp"><img class="night" src="art/hero-desk-night.webp" width="2200" height="1375" alt="" decoding="async" fetchpriority="low"></picture>
+      <picture><source media="(max-aspect-ratio:3/4)" srcset="art/hero-phone-dusk.webp" width="800" height="1733"><img class="dusk" src="art/hero-desk-dusk.webp" width="2200" height="1375" alt="A painting of a striped lighthouse on a headland at dusk, its lamp just lit, with small boats out on the sea." fetchpriority="high"></picture>
+      <picture><source media="(max-aspect-ratio:3/4)" srcset="art/hero-phone-night.webp" width="800" height="1733"><img class="night" src="art/hero-desk-night.webp" width="2200" height="1375" alt="" decoding="async" fetchpriority="low"></picture>
       <div class="beams" id="beams"><i></i></div>
       <div class="bloom"></div>
       <button class="lamp-btn" id="lamp-btn" type="button" aria-label="Turn the lighthouse lamp"></button>
@@ -247,26 +330,29 @@ footer .brand .wordmark{font-size:1.5rem}
     <article class="act">
       <img class="spot" src="art/spot-meetings.webp" width="760" height="520" alt="A painting of a cottage at dusk with its windows lit and its door open, a lighthouse behind it." loading="lazy" decoding="async">
       <h3>General meetings</h3>
-      <p class="key">Fridays at 5 PM, ECON 307</p>
+      <p class="key">Fridays at 5 PM, <a class="room-link" data-track="room_map" href="https://www.google.com/maps/search/?api=1&amp;query=Economics+Building%2C+1110+E+James+E+Rogers+Way%2C+Tucson%2C+AZ+85719" target="_blank" rel="noopener noreferrer" title="Open Economics Building (Building 23) on Google Maps">ECON 307</a></p>
       <p>Each week we discuss a different topic in AI safety. On many weeks, a discussion will follow a member presentation.</p>
-      <div class="act-foot">
+      <div class="act-actions">
+        <a class="btn" id="gcal" data-track="add_to_calendar" href="https://calendar.google.com" target="_blank" rel="noopener noreferrer">Add to calendar</a>
+      </div>
+      <div class="act-meta">
         <p class="next-line" id="next-line">Next meeting: this Friday</p>
-        <button class="btn" id="ics" type="button">Add to calendar</button>
+        <details class="sched" id="sched"><summary id="sched-sum">See full schedule</summary><ol class="sched-list" id="sched-list"></ol></details>
       </div>
     </article>
     <article class="act">
       <img class="spot" src="art/spot-reading.webp" width="760" height="520" alt="A painting of an open book on a table beside a lit lantern." loading="lazy" decoding="async">
       <h3>Reading group</h3>
-      <p class="key">Applications open</p>
+      <p class="key" id="rg-status">Applications open</p>
       <p>Read and discuss key AI safety texts together; an add-on to the Friday meetings.</p>
-      <div class="act-foot"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSd7O7YxbKi6prPjJxUuncsJqWGF_Nl_5pxbg3JHQ9tgPQ3oug/viewform?usp=dialog">Apply</a></div>
+      <div class="act-actions"><a class="btn" data-track="reading_group_apply" href="https://docs.google.com/forms/d/e/1FAIpQLSd7O7YxbKi6prPjJxUuncsJqWGF_Nl_5pxbg3JHQ9tgPQ3oug/viewform?usp=dialog">Apply</a></div>
     </article>
     <article class="act">
       <img class="spot" src="art/spot-guidance.webp" width="760" height="520" alt="A painting of two sailing boats side by side on evening water, heading for a lighthouse." loading="lazy" decoding="async">
       <h3>One-on-one guidance</h3>
       <p class="key">Message us to set one up</p>
       <p>Meet with our club facilitators to learn about what a career in AI safety looks like, alongside how to decide your personal path to one.</p>
-      <div class="act-foot"><a class="btn" href="https://www.instagram.com/ua_safeai">Message us on Instagram</a></div>
+      <div class="act-actions"><a class="btn" data-track="instagram_guidance" href="https://www.instagram.com/ua_safeai">Message us on Instagram</a></div>
     </article>
   </div>
 </section>
@@ -274,12 +360,18 @@ footer .brand .wordmark{font-size:1.5rem}
 <section class="topics" id="topics" aria-labelledby="t-title">
   <div class="wrap">
     <h2 id="t-title">What we talk about</h2>
-    <picture class="netpic"><source media="(max-width:760px)" srcset="art/network-phone.webp" width="760" height="590"><img class="netimg" src="art/network-desk.webp" width="1320" height="592" alt="A painted neural network: points of light joined by threads, with one path through them traced in warm light." loading="lazy" decoding="async"></picture>
+    <div class="netstage" id="netstage">
+      <picture class="netpic"><source media="(max-width:760px)" srcset="art/network-phone.webp" width="760" height="590"><img class="netimg" src="art/network-desk.webp" width="1320" height="592" alt="A painted neural network: points of light joined by threads, with one path through them traced in warm light." loading="lazy" decoding="async"></picture>
+      <picture class="net-path on" data-topic="0" aria-hidden="true"><source media="(max-width:760px)" srcset="art/network-phone-0.webp" width="760" height="590"><img class="netimg" src="art/network-desk-0.webp" width="1320" height="592" alt="" loading="lazy" decoding="async"></picture>
+      <picture class="net-path" data-topic="1" aria-hidden="true"><source media="(max-width:760px)" srcset="art/network-phone-1.webp" width="760" height="590"><img class="netimg" src="art/network-desk-1.webp" width="1320" height="592" alt="" loading="lazy" decoding="async"></picture>
+      <picture class="net-path" data-topic="2" aria-hidden="true"><source media="(max-width:760px)" srcset="art/network-phone-2.webp" width="760" height="590"><img class="netimg" src="art/network-desk-2.webp" width="1320" height="592" alt="" loading="lazy" decoding="async"></picture>
+      <picture class="net-path" data-topic="3" aria-hidden="true"><source media="(max-width:760px)" srcset="art/network-phone-3.webp" width="760" height="590"><img class="netimg" src="art/network-desk-3.webp" width="1320" height="592" alt="" loading="lazy" decoding="async"></picture>
+    </div>
     <div class="tcells">
-      <div class="tcell"><h3>Alignment</h3><p>How do we get AI systems to do what we actually want?</p></div>
-      <div class="tcell"><h3>Interpretability and evaluations</h3><p>How do we see what a model is doing inside? How do we design effective tests?</p></div>
-      <div class="tcell"><h3>Ethics and governance</h3><p>How should AI be built, used, and overseen?</p></div>
-      <div class="tcell"><h3>Research, policy, and careers</h3><p>Where does AI safety work happen? How can students get involved?</p></div>
+      <div class="tcell active" data-topic="0" tabindex="0"><h3>Alignment</h3><p>How do we get AI systems to do what we actually want?</p></div>
+      <div class="tcell" data-topic="1" tabindex="0"><h3>Interpretability and evaluations</h3><p>How do we see what a model is doing inside? How do we design effective tests?</p></div>
+      <div class="tcell" data-topic="2" tabindex="0"><h3>Ethics and governance</h3><p>How should AI be built, used, and overseen?</p></div>
+      <div class="tcell" data-topic="3" tabindex="0"><h3>Research, policy, and careers</h3><p>Where does AI safety work happen? How can students get involved?</p></div>
     </div>
   </div>
 </section>
@@ -288,13 +380,14 @@ footer .brand .wordmark{font-size:1.5rem}
   <div class="join-in">
     <h2 id="j-title"><span>Everyone will live with how this goes;</span> <span>help it go well.</span></h2>
     <nav class="links" aria-label="Links">
-      <a class="link-row" href="https://docs.google.com/forms/d/e/1FAIpQLScEQC5fjY1pLoIiHe7oEglVHq4ocKCPFOKRB8WHU27Vs_CKjw/viewform"><strong>Mailing list</strong><span>Hear about meetings and events.</span><em>Sign up</em></a>
-      <a class="link-row" href="https://docs.google.com/forms/d/e/1FAIpQLSd7O7YxbKi6prPjJxUuncsJqWGF_Nl_5pxbg3JHQ9tgPQ3oug/viewform?usp=dialog"><strong>Reading group</strong><span>This semester's reading group.</span><em>Apply</em></a>
-      <a class="link-row" href="https://www.instagram.com/ua_safeai"><strong>Instagram</strong><span>@ua_safeai, where meeting topics go up first.</span><em>Follow</em></a>
+      <a class="link-row" data-track="mailing_list" href="https://docs.google.com/forms/d/e/1FAIpQLScEQC5fjY1pLoIiHe7oEglVHq4ocKCPFOKRB8WHU27Vs_CKjw/viewform"><strong>Mailing list</strong><span>Hear about meetings and events.</span><em>Sign up</em></a>
+      <a class="link-row" data-track="reading_group_links" href="https://docs.google.com/forms/d/e/1FAIpQLSd7O7YxbKi6prPjJxUuncsJqWGF_Nl_5pxbg3JHQ9tgPQ3oug/viewform?usp=dialog"><strong>Reading group</strong><span>This semester's reading group.</span><em>Apply</em></a>
+      <a class="link-row" data-track="instagram_links" href="https://www.instagram.com/ua_safeai"><strong>Instagram</strong><span>@ua_safeai, where meeting topics go up first.</span><em>Follow</em></a>
     </nav>
   </div>
-  <figure class="dawn">
+  <figure class="dawn" id="dawn">
     <picture><source media="(max-width:760px)" srcset="art/dawn-phone.webp" width="800" height="1160"><img src="art/dawn-desk.webp" width="2200" height="1060" alt="A painting of the same coast at sunrise: a small town on a green hill, boats heading out over bright water, the lighthouse in the distance." loading="lazy" decoding="async"></picture>
+    <div class="dawn-glow" aria-hidden="true"></div>
   </figure>
 </section>
 </main>
@@ -304,7 +397,7 @@ footer .brand .wordmark{font-size:1.5rem}
     <svg class="mark" viewBox="100 205 824 405" aria-hidden="true"><defs><mask id="lh-c"><path d="M512 311 L552 340 L581 570 L444 570 L472 340Z" fill="#fff"/><g fill="#000"><rect x="100" y="359" width="824" height="19"/><path d="M100 564.2 L924 308.8 L924 288.8 L100 544.2Z"/><path d="M100 628.2 L924 372.8 L924 352.8 L100 608.2Z"/><path d="M100 694.7 L924 439.3 L924 419.3 L100 674.7Z"/></g></mask></defs><g class="beacon"><path d="M113 214 L488 242.5 L488 260.5 L113 289Z"/><path d="M911 214 L536 242.5 L536 260.5 L911 289Z"/><circle cx="512" cy="251.5" r="27.5"/></g><path class="tower" d="M312 601 C450 575.7 574 575.7 712 601 C574 599.7 450 599.7 312 601Z"/><rect class="tower" x="440" y="305" width="145" height="270" mask="url(#lh-c)"/></svg>
     <span class="wordmark">SAFE<b>AI</b></span>
   </a>
-  <nav class="foot-links" aria-label="Footer"><a href="https://docs.google.com/forms/d/e/1FAIpQLScEQC5fjY1pLoIiHe7oEglVHq4ocKCPFOKRB8WHU27Vs_CKjw/viewform">Mailing list</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSd7O7YxbKi6prPjJxUuncsJqWGF_Nl_5pxbg3JHQ9tgPQ3oug/viewform?usp=dialog">Reading group</a><a href="https://www.instagram.com/ua_safeai">Instagram</a></nav>
+  <nav class="foot-links" aria-label="Footer"><a data-track="mailing_list_footer" href="https://docs.google.com/forms/d/e/1FAIpQLScEQC5fjY1pLoIiHe7oEglVHq4ocKCPFOKRB8WHU27Vs_CKjw/viewform">Mailing list</a><a data-track="reading_group_footer" href="https://docs.google.com/forms/d/e/1FAIpQLSd7O7YxbKi6prPjJxUuncsJqWGF_Nl_5pxbg3JHQ9tgPQ3oug/viewform?usp=dialog">Reading group</a><a data-track="instagram_footer" href="https://www.instagram.com/ua_safeai">Instagram</a></nav>
   <p class="where">SAFEAI: Safety, Alignment, Future &amp; Ethics of AI. A student club at the University of Arizona, Tucson.</p>
 </footer>
 
@@ -359,14 +452,32 @@ const TOPICS = {
 const NO_MEETING = [
   // '2026-10-30',   // a Friday the club cancels for its own reasons
 ];
+const READING_GROUP = {
+  status: 'Applications open',
+  deadline: '',       // e.g. '2027-01-29' -> shows "Applications open · due Jan 29" and switches after
+  closedText: 'Applications closed for this semester',
+};
 (function(){
   const q = new URLSearchParams(location.search).get('now');           // ?now=2026-12-01 previews another day
-  const now = q ? Date.parse(q) : Date.now();
+  const parsed = q ? Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(q) ? `${q}T12:00:00-07:00` : q) : NaN;
+  const now = Number.isNaN(parsed) ? Date.now() : parsed;
   const AZ = -7 * 36e5, pad = n => String(n).padStart(2, '0');      // Arizona has no daylight saving
   const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const iso = t => `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`;
+  const shortDate = d => { const [, m, day] = d.split('-'); return `${MONTHS[+m - 1]} ${+day}`; };
   const startOf = date => Date.parse(`${date}T17:00:00-07:00`);
   const inRange = (date, [a, b = a]) => date >= a && date <= b;
+
+  // Date-aware reading group status
+  const rgEl = document.getElementById('rg-status');
+  if (rgEl) {
+    if (READING_GROUP.deadline) {
+      const dueEnd = Date.parse(`${READING_GROUP.deadline}T23:59:59-07:00`);
+      rgEl.textContent = now > dueEnd ? READING_GROUP.closedText : `${READING_GROUP.status} \u00B7 due ${shortDate(READING_GROUP.deadline)}`;
+    } else {
+      rgEl.textContent = READING_GROUP.status;
+    }
+  }
 
   // Every meeting Friday of a term, in order.
   function meetings(term){
@@ -383,37 +494,90 @@ const NO_MEETING = [
   const next = all.find(m => m.start + 36e5 > now);                    // counts until an hour after it starts
 
   const line = document.getElementById('next-line'), hero = document.getElementById('hero-next');
+  const gcalLink = document.getElementById('gcal');
+  const sched = document.getElementById('sched'), schedSum = document.getElementById('sched-sum'), schedList = document.getElementById('sched-list');
+
   if (!next) {
     line.textContent = 'Dates for the next semester are coming soon.';
-    document.getElementById('ics').remove();
+    gcalLink.remove();
+    sched.remove();
     return;                                                            // the hero keeps its "every Friday" text
   }
   const today = iso(new Date(now + AZ)) === next.date;
   const resuming = now < Date.parse(`${next.term.classesBegin}T00:00:00-07:00`);   // between semesters
   const lead = resuming ? 'Meetings resume' : 'Next meeting:';
   const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+  const fmt = ms => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   line.innerHTML = `${lead} ${today ? 'today' : next.label}` + (TOPICS[next.date] ? `<span>${esc(TOPICS[next.date])}</span>` : '');
   hero.innerHTML = `<span class="nw">${lead}</span> <b class="nw">${today ? 'Today' : next.label}</b> <span class="nw">at 5 PM, ECON 307</span>`;
 
-  // Calendar file: every remaining meeting of this semester, holidays already left out.
-  document.getElementById('ics').addEventListener('click', () => {
-    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-    const events = all.filter(m => m.term === next.term && m.start >= next.start).map(m => {
-      const t = new Date(m.start).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-      return ['BEGIN:VEVENT', `UID:${m.date}@uasafeai.com`, `DTSTAMP:${stamp}`, `DTSTART:${t}`,
-        `SUMMARY:SAFEAI general meeting${TOPICS[m.date] ? ': ' + TOPICS[m.date] : ''}`, 'LOCATION:ECON 307\\, University of Arizona', 'END:VEVENT'].join('\r\n');
-    });
-    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SAFEAI//UA//EN', ...events, 'END:VCALENDAR'].join('\r\n');
-    const a = Object.assign(document.createElement('a'), {href: URL.createObjectURL(new Blob([ics], {type: 'text/calendar'})), download: 'safeai-meetings.ics'});
-    a.click(); URL.revokeObjectURL(a.href);
+  // Expandable full semester schedule (lists remaining Fridays and notes skipped break/holiday weeks)
+  const termMeetings = all.filter(m => m.term === next.term && m.start >= next.start);
+  const lastMeeting = termMeetings[termMeetings.length - 1];
+  const meetSet = new Set(termMeetings.map(m => m.date));
+  schedSum.textContent = `See ${next.term.name} dates (${termMeetings.length})`;
+  const rows = [];
+  for (let t = new Date(Date.parse(`${next.date}T12:00:00Z`)); iso(t) <= lastMeeting.date; t = new Date(+t + 7 * 864e5)) {
+    const d = iso(t), sd = shortDate(d);
+    if (meetSet.has(d)) {
+      rows.push(`<li><b>${sd}</b>${TOPICS[d] ? `<span>${esc(TOPICS[d])}</span>` : '<span>5 PM, ECON 307</span>'}</li>`);
+    } else {
+      const reason = NO_MEETING.includes(d) ? 'No meeting' : 'No meeting (break)';
+      rows.push(`<li class="skip-wk"><b>${sd}</b><span>${reason}</span></li>`);
+    }
+  }
+  schedList.innerHTML = rows.join('');
+
+  // Direct Google Calendar link: weekly Friday 5-6 PM (Arizona) through the end of the term.
+  const nextYmd = next.date.replace(/-/g, '');
+  const gcalParams = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: 'SAFEAI general meeting',
+    dates: `${nextYmd}T170000/${nextYmd}T180000`,
+    ctz: 'America/Phoenix',
+    recur: `RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=${fmt(lastMeeting.start + 36e5)}`,
+    location: 'ECON 307, Economics Building, 1110 E James E Rogers Way, Tucson, AZ 85719',
+    details: 'Weekly AI safety discussion at the University of Arizona (no meetings on university holidays or recesses). https://www.uasafeai.com',
+  });
+  gcalLink.href = `https://calendar.google.com/calendar/render?${gcalParams}`;
+})();
+
+// Interactive 4-circuit neural network: hovering, focusing, or tapping a topic lights its circuit.
+(function(){
+  const cells = [...document.querySelectorAll('.tcell[data-topic]')];
+  const paths = [...document.querySelectorAll('.net-path[data-topic]')];
+  function activate(id) {
+    cells.forEach(c => c.classList.toggle('active', c.dataset.topic === id));
+    paths.forEach(p => p.classList.toggle('on', p.dataset.topic === id));
+  }
+  cells.forEach(cell => {
+    const id = cell.dataset.topic;
+    cell.addEventListener('mouseenter', () => activate(id));
+    cell.addEventListener('focus', () => activate(id));
+    cell.addEventListener('click', () => activate(id));
   });
 })();
 
-// The hero stays pinned for one screen of scrolling while the dusk painting fades into the night
-// one (the same brush strokes in other colours), and the beams brighten.
+// Brushstroke rule reveals once sections enter the viewport.
+(function(){
+  document.documentElement.classList.add('js');
+  const targets = [document.getElementById('topics'), document.getElementById('join')].filter(Boolean);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    targets.forEach(el => el.classList.add('seen'));
+    return;
+  }
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -10% 0px', threshold: .05 });
+  targets.forEach(el => io.observe(el));
+})();
+
+// Scroll-driven motion: hero dusk->night + ragged edge reveal, active nav link, and dawn sunrise bloom.
 (function(){
   const hero = document.querySelector('.hero'), header = document.getElementById('top');
-  const night = hero.querySelector('.night'), beams = document.getElementById('beams');
+  const scene = hero.querySelector('.scene'), night = hero.querySelector('.night'), beams = document.getElementById('beams');
+  const dawn = document.getElementById('dawn');
+  const sections = ['do', 'topics', 'join'].map(id => [id, document.getElementById(id), document.querySelector(`.top nav a[href="#${id}"]`)]);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = v => Math.min(1, Math.max(0, v)), smooth = t => t * t * (3 - 2 * t);
   let ticking = false;
@@ -421,14 +585,48 @@ const NO_MEETING = [
     ticking = false;
     const rect = hero.getBoundingClientRect(), span = Math.max(1, rect.height - innerHeight);
     const p = reduce ? 0 : clamp(-rect.top / span);
-    const dark = smooth(clamp(p / .62));
+    const dark = smooth(clamp(p / .72));
+    const reveal = reduce ? 0 : smooth(clamp((p - .72) / .28));
     night.style.opacity = dark.toFixed(3);
     beams.style.opacity = (.5 + .5 * dark).toFixed(3);
-    header.classList.toggle('solid', rect.bottom < 96);
+    scene.style.setProperty('--reveal', reveal.toFixed(3));
+    const solid = rect.bottom < 124;
+    header.classList.toggle('solid', solid);
+
+    // Active nav highlight
+    let current = '';
+    if (solid) {
+      const probe = innerHeight * .32;
+      for (const [id, el] of sections) if (el && el.getBoundingClientRect().top <= probe) current = id;
+    }
+    for (const [id, , link] of sections) {
+      if (!link) continue;
+      if (id === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+
+    // Dawn sunrise bloom as the closing painting rises into view
+    if (dawn) {
+      const dr = dawn.getBoundingClientRect();
+      const rise = reduce ? 1 : smooth(clamp((innerHeight - dr.top) / (innerHeight * .85)));
+      dawn.style.setProperty('--rise', rise.toFixed(3));
+    }
   }
   frame();
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, {passive: true});
   addEventListener('resize', frame);
+})();
+
+// Track key link clicks and schedule opens via Vercel Web Analytics custom events.
+(function(){
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-track]');
+    if (el && typeof window.va === 'function') window.va('event', { name: el.dataset.track });
+  });
+  const sched = document.getElementById('sched');
+  if (sched) sched.addEventListener('toggle', () => {
+    if (sched.open && typeof window.va === 'function') window.va('event', { name: 'schedule_open' });
+  });
 })();
 </script>
 </body>

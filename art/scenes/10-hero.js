@@ -36,9 +36,10 @@ function build(kind, scale) {
   const glow = x => Math.exp(-(((x - L.glowX) / L.glowW) ** 2));
   const lampD = (x, y) => Math.hypot(x - lampX, y - lampY);
 
-  // where the painting stops and the bare ground shows: a ragged lower edge
-  const edgeY = x => H - (.016 + .07 * n3(x / (190 * S), 3.3)) * H;
-  const edge = (x, y) => 1 - sstep(edgeY(x) - 36 * S, edgeY(x) + 14 * S, y);
+  // where the painting stops and the bare ground shows: a ragged lower edge kept well clear of y=H
+  // so broad sea strokes and foreground grass blades taper naturally instead of clipping flat
+  const edgeY = x => H - (.046 + .056 * n3(x / (190 * S), 3.3)) * H;
+  const edge = (x, y) => 1 - sstep(edgeY(x) - 42 * S, edgeY(x) + 2 * S, y);
 
   // ---------- sky ----------
   const skyWarm = ramp([[0, '#131E4B'], [.3, '#1C3870'], [.5, '#2B6388'], [.66, '#56A09E'], [.78, '#AFCFA6'], [.87, '#F1E2A8'], [.94, '#F8CB8B'], [1, '#EFA277']]);
@@ -278,10 +279,13 @@ function build(kind, scale) {
   pt.layer({ mask: bankMask, box: [L.shore ? .5 * W : 0, H * .78, W, H], dir: (x, y) => -Math.PI / 2 + .25 + (n2(x / (60 * S), y / (60 * S)) - .5) * 1.2,
     color: (x, y, v, q) => { const top = Math.exp(-(y - yBank(x)) / (46 * S)); return night(v) ? mix(mix('#050F1C', '#0C2230', q), '#1A4A4C', top * .6) : mix(mix('#122B38', '#1F4347', q), mix('#5C8A64', '#93A974', q), top * (.35 + .4 * glow(x))); },
     passes: [{ w: 22 * S, len: 90 * S, gap: 11 * S, cover: edge, jl: .07, jh: .05, over: 8 * S }, { w: 9 * S, len: 60 * S, gap: 6 * S, cover: (x, y) => .8 * edge(x, y), jl: .1, jh: .07, over: 10 * S, dry: .1 }] });
-  for (let x = (L.shore ? .52 * W : 0); x < W; x += (16 + R() * 34) * S) tuft(x, yBank(x) + 8 * S, (34 + R() * 70) * S, 5 + (R() * 5 | 0), .8 + R() * .7, .34);
+  for (let x = (L.shore ? .52 * W : 0); x < W; x += (16 + R() * 34) * S) {
+    const ty = yBank(x) + 8 * S;
+    if (ty < edgeY(x) - 8 * S) tuft(x, ty, (34 + R() * 70) * S, 5 + (R() * 5 | 0), .8 + R() * .7, .34);
+  }
   for (let i = 0; i < (kind === 'desk' ? 40 : 50); i++) {
-    const x = (L.shore ? .56 * W : 0) + R() * (L.shore ? .44 : 1) * W, y = lerp(yBank(x) + 20 * S, edgeY(x), R());
-    if (y < yBank(x) || y > edgeY(x) - 10 * S) continue;
+    const x = (L.shore ? .56 * W : 0) + R() * (L.shore ? .44 : 1) * W, y = lerp(yBank(x) + 20 * S, edgeY(x) - 12 * S, R());
+    if (y < yBank(x) || y > edgeY(x) - 12 * S) continue;
     tuft(x, y, (30 + R() * 60) * S, 5 + (R() * 4 | 0), .9 + R() * .7, .25);
   }
 
@@ -308,9 +312,21 @@ function beams(scale) {
   return c;
 }
 
+// 1200x630 social preview card cropped from the dusk painting (trimmed above the ragged edge).
+function ogCard(dusk) {
+  const ow = 1200, oh = 630, c = new OffscreenCanvas(ow, oh), x = c.getContext('2d');
+  const sh = Math.round(dusk.width * oh / ow), sy = Math.round(dusk.height * .03);
+  x.drawImage(dusk, 0, sy, dusk.width, sh, 0, 0, ow, oh);
+  return c;
+}
+
 Scenes['hero-desk'] = async ({ scale }) => {
   const r = build('desk', scale); console.log('layout desk ' + JSON.stringify(r.L));
-  return [{ file: 'hero-desk-dusk.webp', canvas: r.dusk, q: .74 }, { file: 'hero-desk-night.webp', canvas: r.night, q: .7 }];
+  return [
+    { file: 'hero-desk-dusk.webp', canvas: r.dusk, q: .74 },
+    { file: 'hero-desk-night.webp', canvas: r.night, q: .7 },
+    { file: 'og.jpg', canvas: ogCard(r.dusk), type: 'image/jpeg', q: .84 },
+  ];
 };
 Scenes['hero-phone'] = async ({ scale }) => {
   const r = build('phone', scale); console.log('layout phone ' + JSON.stringify(r.L));

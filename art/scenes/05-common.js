@@ -19,9 +19,9 @@ Paint.kit = {
   },
   // a cover function for paintings that stop short of their top and/or bottom edge and let the ground show
   ragged(W, H, S, seed, { top = false, bottom = true, depth = .07 } = {}) {
-    const n = fbm(seed, 3);
-    const yb = x => H - (.016 + depth * n(x / (190 * S), 3.3)) * H, yt = x => (.016 + depth * n(x / (170 * S), 8.8)) * H;
-    const f = (x, y) => (bottom ? 1 - sstep(yb(x) - 36 * S, yb(x) + 14 * S, y) : 1) * (top ? sstep(yt(x) - 14 * S, yt(x) + 36 * S, y) : 1);
+    const n = fbm(seed, 3), m = Math.max(46 * S, .042 * H);
+    const yb = x => H - m - depth * H * n(x / (190 * S), 3.3), yt = x => m + depth * H * n(x / (170 * S), 8.8);
+    const f = (x, y) => (bottom ? 1 - sstep(yb(x) - 40 * S, yb(x) + 2 * S, y) : 1) * (top ? sstep(yt(x) - 2 * S, yt(x) + 40 * S, y) : 1);
     f.yb = yb; f.yt = yt; return f;
   },
 };

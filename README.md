@@ -41,8 +41,8 @@ Type is Young Serif for headings and Schibsted Grotesk for text, from Google Fon
 
 | File | Paints |
 |---|---|
-| `10-hero.js` | `hero-{desk,phone}-{dusk,night}.webp`, `beam.webp` |
-| `20-night.js` | `night-{desk,phone}.webp` (the sky panel), `network-{desk,phone}.webp` |
+| `10-hero.js` | `hero-{desk,phone}-{dusk,night}.webp`, `beam.webp`, `og.jpg` |
+| `20-night.js` | `night-{desk,phone}.webp` (the sky panel), `network-{desk,phone}.webp`, `network-{desk,phone}-{0..3}.webp` |
 | `30-dawn.js` | `dawn-{desk,phone}.webp` |
 | `40-brush.js` | `stroke-*.webp` (buttons), `rule-*.webp` (dividers) |
 | `50-spots.js` | `spot-{meetings,reading,guidance}.webp` |
@@ -57,7 +57,7 @@ Club colors (navy `#17233F`, cream `#F3F2EA`, teal `#5FC4AF`) on a visible six-c
 
 The lighthouse is copied unchanged from the canonical supplied brand asset. Club details and September 18, 2026 meeting information come from the existing SAFEAI Linktree kit. The meeting label changes to “Past meeting” after September 18 in Arizona. Update the event when the next meeting is announced.
 
-Deployment: Vercel project `uasafeai`, team `huntslop`, account `hdelauer-9144`. Dashboard: https://vercel.com/huntslop/uasafeai . Uploaded `safeai-deploy.zip` through Vercel Drop to Deploy. The ZIP contains the three files in `dist/` at its root. `vercel.json` supports deploying this directory with the Vercel CLI. The older `ua-safeai` deployment belongs to the user's friend and was left untouched; do not deploy updates there.
+Deployment: Vercel project `uasafeai`, team `huntslop`, account `hdelauer-9144`. Dashboard: https://vercel.com/huntslop/uasafeai . Vercel Web Analytics is wired in `dist/index.html` (`/_vercel/insights/script.js` plus custom click events via `window.va`): toggle **Analytics → Enable** in the Vercel dashboard once deployed to start recording visits, referrers, locations, devices, and clicks. Uploaded `safeai-deploy.zip` through Vercel Drop to Deploy. The ZIP contains the three files in `dist/` at its root. `vercel.json` supports deploying this directory with the Vercel CLI. The older `ua-safeai` deployment belongs to the user's friend and was left untouched; do not deploy updates there.
 
 ## Domain research — September 17, 2026
 
