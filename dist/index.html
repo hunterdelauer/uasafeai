@@ -286,7 +286,7 @@ footer .brand .wordmark{font-size:1.5rem}
   .scene{--lmin:20rem}
 }
 /* phones: no pinned stage (a pinned section under a thumb feels like a box of its own);
-   the painting is just the top of the page and scrolls away with it, turning to night as it goes */
+   the painting is just the top of the page and scrolls away with it; it stays at dusk while the lamp keeps turning */
 @media (max-width:760px){
   .hero{height:auto}
   .stage{position:relative;height:auto}
@@ -593,7 +593,7 @@ const READING_GROUP = {
     const rect = hero.getBoundingClientRect(), pinned = getComputedStyle(stage).position === 'sticky';
     const span = pinned ? Math.max(1, rect.height - innerHeight) : Math.max(1, rect.height * .55);
     const p = reduce ? 0 : clamp(-rect.top / span);
-    const dark = smooth(clamp(p / .72));
+    const dark = pinned ? smooth(clamp(p / .72)) : 0;                 // phones keep the dusk painting; only the lamp turns
     const reveal = reduce ? 0 : smooth(clamp((p - .72) / .28));
     night.style.opacity = dark.toFixed(3);
     beams.style.opacity = (.5 + .5 * dark).toFixed(3);
