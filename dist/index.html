@@ -285,6 +285,13 @@ footer .brand .wordmark{font-size:1.5rem}
   .hero-next{font-size:1.02rem;margin-top:10px}
   .scene{--lmin:20rem}
 }
+/* phones: no pinned stage (a pinned section under a thumb feels like a box of its own);
+   the painting is just the top of the page and scrolls away with it, turning to night as it goes */
+@media (max-width:760px){
+  .hero{height:auto}
+  .stage{position:relative;height:auto}
+  .scene{position:relative;inset:auto;left:auto;right:auto;margin:0;width:100%;height:auto;aspect-ratio:var(--ar);transform:none}
+}
 @media (prefers-reduced-motion:reduce){
   .hero{height:auto}
   .stage{position:relative}
@@ -575,7 +582,7 @@ const READING_GROUP = {
 // Scroll-driven motion: hero dusk->night + ragged edge reveal, active nav link, and dawn sunrise bloom.
 (function(){
   const hero = document.querySelector('.hero'), header = document.getElementById('top');
-  const scene = hero.querySelector('.scene'), night = hero.querySelector('.night'), beams = document.getElementById('beams');
+  const stage = hero.querySelector('.stage'), scene = hero.querySelector('.scene'), night = hero.querySelector('.night'), beams = document.getElementById('beams');
   const dawn = document.getElementById('dawn');
   const sections = ['do', 'topics', 'join'].map(id => [id, document.getElementById(id), document.querySelector(`.top nav a[href="#${id}"]`)]);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -583,14 +590,15 @@ const READING_GROUP = {
   let ticking = false;
   function frame(){
     ticking = false;
-    const rect = hero.getBoundingClientRect(), span = Math.max(1, rect.height - innerHeight);
+    const rect = hero.getBoundingClientRect(), pinned = getComputedStyle(stage).position === 'sticky';
+    const span = pinned ? Math.max(1, rect.height - innerHeight) : Math.max(1, rect.height * .55);
     const p = reduce ? 0 : clamp(-rect.top / span);
     const dark = smooth(clamp(p / .72));
     const reveal = reduce ? 0 : smooth(clamp((p - .72) / .28));
     night.style.opacity = dark.toFixed(3);
     beams.style.opacity = (.5 + .5 * dark).toFixed(3);
     scene.style.setProperty('--reveal', reveal.toFixed(3));
-    const solid = rect.bottom < 124;
+    const solid = rect.bottom < 124 + (pinned ? 0 : rect.height * .1);   // unpinned: go solid before the ragged edge passes under
     header.classList.toggle('solid', solid);
 
     // Active nav highlight
