@@ -285,12 +285,14 @@ footer .brand .wordmark{font-size:1.5rem}
   .hero-next{font-size:1.02rem;margin-top:10px}
   .scene{--lmin:20rem}
 }
-/* phones: no pinned stage (a pinned section under a thumb feels like a box of its own);
-   the painting is just the top of the page and scrolls away with it; it stays at dusk while the lamp keeps turning */
-@media (max-width:760px){
-  .hero{height:auto}
-  .stage{position:relative;height:auto}
-  .scene{position:relative;inset:auto;left:auto;right:auto;margin:0;width:100%;height:auto;aspect-ratio:var(--ar);transform:none}
+/* phones: the address bar slides away as you scroll, so size the pinned scene to the full (bar-hidden) screen
+   or a cream strip shows under it; hold still while dusk turns to night, then let go at finger speed:
+   no slow slide, the torn edge hangs below the stage and comes up with the page */
+@media (max-width:760px) and (max-aspect-ratio:3/4){
+  .hero{height:165lvh;z-index:1;margin-bottom:max(21.23vw,10.87lvh)}   /* room for the hanging edge: the painting's --ih * --edge */
+  .stage{height:100lvh;overflow:clip visible}
+  .scene{--w:max(100vw,calc(100lvh * var(--ar) / (1 - var(--edge))));
+    --rest:min(calc(var(--ih) * var(--edge) * -1),calc(100lvh - var(--ih) + var(--ih) * var(--lamp) - var(--lmin)));transform:none}
 }
 @media (prefers-reduced-motion:reduce){
   .hero{height:auto}
@@ -585,20 +587,20 @@ const READING_GROUP = {
   const stage = hero.querySelector('.stage'), scene = hero.querySelector('.scene'), night = hero.querySelector('.night'), beams = document.getElementById('beams');
   const dawn = document.getElementById('dawn');
   const sections = ['do', 'topics', 'join'].map(id => [id, document.getElementById(id), document.querySelector(`.top nav a[href="#${id}"]`)]);
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = matchMedia('(max-width: 760px) and (max-aspect-ratio: 3/4)');
   const clamp = v => Math.min(1, Math.max(0, v)), smooth = t => t * t * (3 - 2 * t);
   let ticking = false;
   function frame(){
     ticking = false;
-    const rect = hero.getBoundingClientRect(), pinned = getComputedStyle(stage).position === 'sticky';
-    const span = pinned ? Math.max(1, rect.height - innerHeight) : Math.max(1, rect.height * .55);
+    // span from the layout, not innerHeight: a phone's address bar changes innerHeight mid-scroll
+    const rect = hero.getBoundingClientRect(), span = Math.max(1, hero.offsetHeight - stage.offsetHeight);
     const p = reduce ? 0 : clamp(-rect.top / span);
-    const dark = pinned ? smooth(clamp(p / .72)) : 0;                 // phones keep the dusk painting; only the lamp turns
+    const dark = smooth(clamp(p / (phone.matches ? 1 : .72)));          // phones: the whole hold is dusk to night
     const reveal = reduce ? 0 : smooth(clamp((p - .72) / .28));
     night.style.opacity = dark.toFixed(3);
     beams.style.opacity = (.5 + .5 * dark).toFixed(3);
     scene.style.setProperty('--reveal', reveal.toFixed(3));
-    const solid = rect.bottom < 124 + (pinned ? 0 : rect.height * .1);   // unpinned: go solid before the ragged edge passes under
+    const solid = phone.matches ? p >= 1 : rect.bottom < 124;           // phones: solid as the scene lets go, before the words pass under
     header.classList.toggle('solid', solid);
 
     // Active nav highlight
